@@ -126,8 +126,9 @@ body{background:var(--paper);font-size:17px}
 html{scroll-behavior:auto}
 
 @media(max-width:640px){
-  .header .brand{width:min(236px,calc(100% - 58px))}
-  .header .brand>span{padding-inline-start:30%;margin-top:8px;font-size:10px;text-align:start}
+  .header .brand{width:min(310px,calc(100% - 52px))}
+  .header .brand-mark{width:min(236px,100%)}
+  .header .brand>span{padding-inline-start:min(30%,71px);margin-top:8px;font-size:clamp(9px,2.6vw,10px);text-align:start}
   .header .header-book{display:none}
   .header .menu-toggle{margin-inline-start:auto}
 }
