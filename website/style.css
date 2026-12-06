@@ -85,6 +85,8 @@ strong{font-weight:500}
 .button-light{background:var(--paper);border-color:var(--paper);color:var(--sage-dark)}
 .button-light>span{background:var(--sage-pale)}
 .button-light:hover{background:#fff;border-color:#fff}
+.button.button-rose,.text-link.button-rose{border:1px solid #c09288;background:#eac3bd;color:#422c29}
+.button.button-rose:hover,.text-link.button-rose:hover{background:#e2b3ad;border-color:#c09288}
 .text-link{display:inline-flex;align-items:center;gap:12px;padding:6px 0;border:0;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;color:var(--ink);font-size:14px;line-height:1.5;text-align:left;transition:color .25s,background-size .35s var(--ease)}
 .text-link{background-image:linear-gradient(#c5c0ae,#c5c0ae),linear-gradient(var(--gold),var(--gold));background-size:100% 1px,0 1px;background-position:0 100%,0 100%}
 .text-link:hover{color:var(--gold-deep);background-size:100% 1px,100% 1px}

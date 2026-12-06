@@ -137,8 +137,6 @@ html{scroll-behavior:auto}
 .cacao-partner-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin:18px 0}
 .cacao-partner-links .text-link{font-size:15px}
 .cacao-partner-links .cacao-partner-contact{padding:8px 15px;border-radius:20px}
-.cacao-partner-links .cacao-partner-contact,.pair-copy .button[data-book="paar"]{border:1px solid #c09288;background:#eac3bd;color:#422c29}
-.cacao-partner-links .cacao-partner-contact:hover,.pair-copy .button[data-book="paar"]:hover{background:#e2b3ad}
 
 .breath-offer{display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1fr);gap:clamp(32px,6vw,72px);align-items:start;margin:52px 0 40px;padding-bottom:40px;border-bottom:1px solid var(--line)}
 .breath-offer figure{margin:0}.breath-offer-photo{max-width:310px}
