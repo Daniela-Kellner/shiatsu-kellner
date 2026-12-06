@@ -236,7 +236,8 @@ strong{font-weight:500}
 .offer-card--pregnancy{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);background:#f1e9dc;box-shadow:inset 0 0 0 1px #e5d8c1}
 .offer-card--pregnancy:hover{box-shadow:inset 0 0 0 1px #e5d8c1,var(--shadow-lift)}
 .offer-card--pregnancy .pregnancy-image{order:2;align-self:center;aspect-ratio:1024/958;height:auto;min-height:0}
-.offer-card--pregnancy .pregnancy-image img{object-fit:contain;filter:var(--sepia)}
+.offer-card--pregnancy .offer-image.pregnancy-image{border-radius:22px}
+.offer-card--pregnancy .pregnancy-image img{object-fit:contain}
 .offer-card--pregnancy .pregnancy-image:hover img{transform:none}
 .offer-card--pregnancy .offer-content{padding:28px 0 28px clamp(8px,3vw,40px)}
 .offer-card--pregnancy .offer-content h3{color:var(--gold-deep)}
@@ -524,7 +525,8 @@ dialog::backdrop{background:#1d2a2266;backdrop-filter:blur(8px);-webkit-backdrop
 .detail-media--shiatsu{object-position:32% 48%}
 .detail-media--mental{height:auto;object-fit:contain;filter:none}
 .detail-media--kakao{height:auto;max-height:420px;object-fit:contain;filter:none;background:var(--cream)}
-.detail-media--pregnancy{height:auto;max-height:420px;object-fit:contain;background:#f1e9dc;filter:var(--sepia)}
+.detail-media--pregnancy{height:auto;max-height:420px;object-fit:contain}
+.detail-media-frame--pregnancy{margin:20px 20px 0;border-radius:22px}
 .detail-media--children{height:360px;object-position:center 54%;filter:none}
 .detail-media-group{display:grid;grid-template-columns:1fr 1fr;background:var(--sand)}
 .detail-media-group .detail-media{height:320px;min-width:0}
@@ -574,8 +576,11 @@ dialog::backdrop{background:#1d2a2266;backdrop-filter:blur(8px);-webkit-backdrop
 .service-page-media img{width:100%;min-width:0;max-height:460px;object-position:32% 48%}
 .service-page-media:has(img+img) img{width:calc(50% - 6px)}
 .service-page-media img[src$=".svg"]{height:auto;max-height:none;object-fit:contain}
-.service-page-media--sepia{justify-content:center;background:#f5eae5}
-.service-page-media--sepia img{width:auto;max-width:100%;max-height:520px;filter:sepia(.14) brightness(1.05)}
+.service-page-media--sepia{justify-content:center}
+.service-page-media--sepia img{width:auto;max-width:100%;max-height:520px}
+.offer-card--pregnancy .pregnancy-image,.detail-media-frame--pregnancy,.service-page-media--sepia{padding:12px;border:1px solid #eac3bd;background:#f5eae5}
+.offer-card--pregnancy .pregnancy-image img,.detail-media--pregnancy,.service-page-media--sepia img{filter:sepia(.14) brightness(1.05)}
+.offer-card--pregnancy .pregnancy-image img,.detail-media--pregnancy,.service-page-media--sepia img{border-radius:12px}
 .service-page-media--kakao{justify-content:center;background:var(--cream)}
 .service-page-media--kakao img{width:auto;max-width:100%;max-height:520px!important}
 .service-page .detail-body{padding:0}
@@ -769,8 +774,6 @@ dialog::backdrop{background:#1d2a2266;backdrop-filter:blur(8px);-webkit-backdrop
   .service-page-media img{max-height:320px}
   .service-page-media:is(.service-page-media--sepia,.service-page-media--kakao){flex-direction:column;align-items:center}
   .service-page-media:is(.service-page-media--sepia,.service-page-media--kakao) img{max-height:380px!important}
-  .service-page-media--sepia{padding:12px;border:1px solid #eac3bd}
-  .service-page-media--sepia img{border-radius:12px}
   .service-page .detail-section{margin-top:36px;padding-top:30px}
   .service-page .detail-body>p:not(.eyebrow):not(.detail-subtitle):not(.price-note):not(.medical-note):not(.service-page-location){font-size:15.5px}
   .service-page-footer>span+a{margin-left:0}
