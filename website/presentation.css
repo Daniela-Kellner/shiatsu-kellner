@@ -50,6 +50,8 @@ body{background:var(--paper);font-size:17px}
 .additional-offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;border-block:1px solid var(--line);padding-block:38px 44px}
 .additional-offers>.offer-card{display:flex;flex-direction:column;grid-column:auto;align-items:stretch;gap:0;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
 .additional-offers .offer-image,.additional-offers .pregnancy-image{aspect-ratio:1.45;height:auto;min-height:0;border-radius:5px}
+.additional-offers .offer-card--pregnancy .pregnancy-image{aspect-ratio:1.15;padding:5px;border-radius:5px}
+.additional-offers .offer-card--pregnancy .pregnancy-image img{border-radius:3px}
 .additional-offers .offer-content{padding:24px 0 0;max-width:none;margin:0}
 .additional-offers h3{font-size:32px;line-height:1.15}
 .additional-offers .offer-content>p:not(.eyebrow):not(.price-note){font-size:15px;line-height:1.85;margin:16px 0 20px}
@@ -147,7 +149,7 @@ html{scroll-behavior:auto}
 .cacao-partner-links .cacao-partner-contact{padding:8px 15px;border-radius:20px}
 
 .breath-offer{display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1fr);gap:clamp(32px,6vw,72px);align-items:start;margin:52px 0 40px;padding-bottom:40px;border-bottom:1px solid var(--line)}
-.breath-offer figure{margin:0}.breath-offer-photo{max-width:310px}
+.breath-offer figure{margin:0}.breath-offer-photo{max-width:380px}
 .breath-offer img{display:block;width:100%;height:auto;border-radius:5px}
 .breath-offer figcaption{font:italic 17px/1.5 var(--serif);color:var(--muted);margin-top:12px}
 .breath-offer h3{font:400 clamp(32px,3.6vw,44px)/1.15 var(--serif);margin-bottom:20px}
@@ -157,7 +159,7 @@ html{scroll-behavior:auto}
 .breath-offer-details summary{cursor:pointer;padding:16px 0;font-size:16px;color:var(--ink)}
 .breath-offer-details>div{padding-top:8px;padding-bottom:24px}
 .breath-offer-landscape{max-width:300px;margin-top:24px!important}
-@media(max-width:700px){.breath-offer{grid-template-columns:1fr;gap:28px}.breath-offer-photo{max-width:280px}.breath-offer h3{font-size:34px}}
+@media(max-width:700px){.breath-offer{grid-template-columns:1fr;gap:28px}.breath-offer-photo{max-width:none}.breath-offer h3{font-size:34px}}
 
 .contact-social{display:flex;flex-wrap:wrap;gap:10px 12px;margin-top:20px}
 .button.button-rose--soft{min-height:44px;padding:8px 14px;background:#f5eae5}
