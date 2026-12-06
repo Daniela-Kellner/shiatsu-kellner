@@ -70,7 +70,7 @@ body{background:var(--paper);font-size:17px}
 .workshop-when{background:none;padding:0}
 .pair-section{background:#f5efe5;border:0}
 .pair-section::before,.pair-section::after{display:none}
-.pair-copy{padding:clamp(20px,3vw,34px);border:1px solid #c5cdbf;border-radius:20px;background:#d0d6ca}
+.pair-copy{padding:clamp(20px,3vw,34px);border:1px solid #c5cdbf;border-radius:20px;background:var(--sage-surface)}
 .pair-copy h2{color:var(--ink)}
 .pair-copy h2 em,.pair-copy .eyebrow{color:var(--gold-deep)}
 .pair-copy>p:not(.eyebrow),.pair-details-content p,.pair-facts>span{color:#394638}
@@ -78,18 +78,18 @@ body{background:var(--paper);font-size:17px}
 .pair-copy .flyer-link{width:fit-content;margin:12px 0 0}
 .pair-copy .button[data-book="paar"]{display:flex;width:fit-content;max-width:100%}
 .pair-images figure,.pair-images figure+figure{border-radius:5px;transform:none;box-shadow:none}
-.kennenlernen-section{background:#eff0e6}
-.kennenlernen-details{background:transparent;border:0;border-left:1px solid #cbd0b9;border-radius:0;padding-left:40px}
+.kennenlernen-section{background:var(--sage-surface)}
+.kennenlernen-details{background:transparent;border:0;border-left:1px solid #aab4a5;border-radius:0;padding-left:40px}
 .about{padding-block:95px}
 .portrait-frame{border-radius:5px}
 .portrait-note{background:#fbf8f2d9;border:0;border-radius:3px;box-shadow:none;transform:none;font-size:18px;padding:12px 20px}
 .about-guiding-line{border-left:1px solid var(--gold)!important;background:none!important;border-radius:0!important}
 .about-copy h2{font-size:48px}
 .voice-grid figure{background:none!important;border-radius:0;border-top:1px solid var(--line);box-shadow:none;padding:28px 12px 10px}
-.pause-section{border-radius:6px;background:#f2f2e9}
-.contact-section{background:#eceee2}
+.pause-section{border-radius:6px;background:var(--sage-panel)}
+.contact-section{background:var(--sage-surface)}
 .contact-section::before{display:none}
-.contact-details{background:none;border-radius:0;box-shadow:none;border-left:1px solid #ccd0bc}
+.contact-details{background:none;border-radius:0;box-shadow:none;border-left:1px solid #aab4a5}
 .reveal,.js-ready .reveal{opacity:1!important;transform:none!important;transition:none!important}
 @media(max-width:1000px){.hero{gap:34px}.hero-photo{height:470px}.welcome{gap:46px;padding-block:70px}.current-workshop{gap:32px}}
 @media(max-width:700px){
@@ -127,7 +127,7 @@ html{scroll-behavior:auto}
 
 .about-moment--personal img{display:block;width:min(100%,320px);height:auto;aspect-ratio:auto;object-fit:contain;border-radius:5px}
 
-.cacao-partner{margin-top:36px;padding:clamp(18px,3vw,26px);border:1px solid #c5cdbf;border-radius:20px;max-width:540px;background:#d0d6ca}
+.cacao-partner{margin-top:36px;padding:clamp(18px,3vw,26px);border:1px solid #c5cdbf;border-radius:20px;max-width:540px;background:var(--sage-surface)}
 .cacao-partner-label{font-size:14px;color:var(--muted);margin-bottom:16px}
 .cacao-partner-logo{display:block;width:126px;height:84px;object-fit:contain;background:#343d31;border-radius:4px;padding:10px;margin-bottom:18px}
 .cacao-partner h3{font:400 29px/1.2 var(--serif);margin-bottom:14px;color:var(--ink)}

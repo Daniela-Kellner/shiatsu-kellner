@@ -15,14 +15,15 @@
   --ink:#27342b;
   --ink-soft:#3b4a3e;
   --muted:#656d62;
-  --sage:#70764f;
-  --button-olive:#70764f;
-  --button-olive-hover:#616841;
-  --sage-dark:#48543b;
-  --sage-pale:#f0f1e7;
-  --sage-panel:#eceee1;
+  --sage:#526052;
+  --sage-surface:#d0d6ca;
+  --sage-hover:#c1cabd;
+  --sage-border:#697569;
+  --sage-dark:#394638;
+  --sage-pale:#eaf0e7;
+  --sage-panel:#dce4d8;
   --sage-panel-ink:#33402f;
-  --sage-panel-muted:#566050;
+  --sage-panel-muted:#495749;
   --gold:#a47b3b;
   --gold-deep:#7e5e2e;
   --gold-light:#d6bd8c;
@@ -75,8 +76,8 @@ strong{font-weight:500}
 .small-label{font-size:10px;letter-spacing:.18em;text-transform:uppercase}
 
 /* Buttons & Links */
-.button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:50px;padding:12px 14px 12px 26px;border:1px solid var(--button-olive);border-radius:99px;background:var(--button-olive);color:var(--paper);font-size:14px;line-height:1.4;letter-spacing:.01em;text-align:center;transition:background .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease),box-shadow .3s var(--ease)}
-.button:hover{background:var(--button-olive-hover);border-color:var(--button-olive-hover);transform:translateY(-1px);box-shadow:0 10px 22px -14px #27342b40}
+.button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:50px;padding:12px 14px 12px 26px;border:1px solid var(--sage-border);border-radius:99px;background:var(--sage-surface);color:var(--ink);font-size:14px;line-height:1.4;letter-spacing:.01em;text-align:center;transition:background .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease),box-shadow .3s var(--ease)}
+.button:hover{background:var(--sage-hover);border-color:var(--sage-dark);transform:translateY(-1px);box-shadow:0 10px 22px -14px #27342b40}
 .button:active{transform:translateY(0)}
 .button>span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fbf8f21f;font:15px/1 Arial,sans-serif;transition:transform .3s var(--ease),background .3s}
 .button:hover>span{transform:rotate(45deg);background:#fbf8f233}
@@ -298,7 +299,7 @@ strong{font-weight:500}
 .cacao-copy>.button{margin-top:30px}
 
 /* ---------- FLUSSwärts ---------- */
-.river-section{background:radial-gradient(100% 130% at 0% 100%,#e9ecdd,#f0f1e7 60%,#f4f4eb);color:var(--sage-panel-ink)}
+.river-section{background:var(--sage-surface);color:var(--sage-panel-ink)}
 .river-inner{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(40px,7vw,96px);padding-block:clamp(56px,8vw,104px)}
 .river-art{position:relative;height:560px;border-radius:var(--arch);overflow:hidden;background:linear-gradient(#f7f2e4,#eef0e0 45%,#dde3cc);box-shadow:inset 0 0 0 1px #b9c19f,var(--shadow-soft)}
 .river-place{position:absolute;top:88px;width:100%;font-size:10px;letter-spacing:.24em;text-align:center;color:var(--sage-panel-muted)}
@@ -323,9 +324,9 @@ strong{font-weight:500}
 .special-offer s{margin-right:10px;font-size:15px;color:var(--sage-panel-muted)}
 .special-offer b{font:500 32px/1 var(--serif);color:var(--sage-dark)}
 .special-offer p{margin:0;font-size:14px;color:var(--sage-panel-muted)}
-.river-section .button-light,.contact-section .button-light{background:var(--button-olive);border-color:var(--button-olive);color:var(--paper)}
+.river-section .button-light,.contact-section .button-light{background:var(--sage-surface);border-color:var(--sage-border);color:var(--ink)}
 .river-section .button-light>span,.contact-section .button-light>span{background:#fbf8f21f}
-.river-section .button-light:hover,.contact-section .button-light:hover{background:var(--button-olive-hover);border-color:var(--button-olive-hover)}
+.river-section .button-light:hover,.contact-section .button-light:hover{background:var(--sage-hover);border-color:var(--sage-dark)}
 .river-flyer-download{display:flex;width:fit-content;margin-top:20px;color:var(--sage-panel-ink)}
 
 /* ---------- Über Daniela ---------- */
@@ -356,13 +357,13 @@ strong{font-weight:500}
 .about-credentials span{padding:7px 16px;border-radius:99px;background:var(--sage-pale);font-size:13px;color:var(--sage-dark)}
 
 /* ---------- Atempause ---------- */
-.pause-section{position:relative;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:clamp(32px,5vw,72px);margin-bottom:clamp(72px,9vw,120px);padding:clamp(36px,5vw,72px);border-radius:36px;background:radial-gradient(70% 90% at 75% 50%,#faf7ef,#f0f1e6 70%);overflow:hidden;isolation:isolate}
+.pause-section{position:relative;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:clamp(32px,5vw,72px);margin-bottom:clamp(72px,9vw,120px);padding:clamp(36px,5vw,72px);border-radius:36px;background:radial-gradient(70% 90% at 75% 50%,#faf7ef,var(--sage-pale) 70%);overflow:hidden;isolation:isolate}
 .pause-section::before{content:'';position:absolute;z-index:-1;right:8%;top:50%;width:520px;height:520px;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,#fffdf6,#fffdf600 65%)}
 .pause-section h2{font-size:clamp(38px,4vw,54px);line-height:1.08}
 .pause-section>div>p:last-child{margin:24px 0 0;font-size:15.5px;line-height:1.85;color:var(--muted)}
 .breath-experience{display:flex;flex-direction:column;align-items:center;gap:18px;min-width:0}
 .breathing-button{position:relative;display:grid;place-items:center;width:300px;height:300px;margin:auto;padding:0;border:0;border-radius:50%;background:transparent}
-.breath-core{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;width:204px;height:204px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f3f5ea,#d6dec8);box-shadow:0 20px 40px -20px #48543b66,inset 0 0 0 1px #fff;transition:background .3s,transform .3s}
+.breath-core{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;width:204px;height:204px;border-radius:50%;background:radial-gradient(circle at 40% 35%,var(--sage-pale),var(--sage-surface));box-shadow:0 20px 40px -20px #39463866,inset 0 0 0 1px #fff;transition:background .3s,transform .3s}
 .breath-core>span{font:500 32px/1.15 var(--serif);color:var(--ink)}
 .breath-core small{margin-top:12px;font-size:9px;letter-spacing:.18em;color:var(--sage)}
 .breath-ring{position:absolute;inset:0;border:1px solid #b6c2a6;border-radius:50%}
@@ -446,7 +447,7 @@ strong{font-weight:500}
 @keyframes fade-down{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 
 /* ---------- Kontakt ---------- */
-.contact-section{background:radial-gradient(90% 130% at 100% 100%,#e9ecdd,#eff0e4 55%,#f4f4eb);color:var(--sage-panel-ink)}
+.contact-section{background:var(--sage-surface);color:var(--sage-panel-ink)}
 .contact-section::before{content:'';position:absolute;z-index:-1;right:-120px;top:-160px;width:460px;height:460px;border:1px solid #a9b29066;border-radius:50%}
 .contact-inner{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:clamp(40px,7vw,104px);padding-block:clamp(56px,8vw,104px)}
 .contact-section .eyebrow{color:var(--sage-panel-muted)}
@@ -503,7 +504,7 @@ dialog::backdrop{background:#1d2a2266;backdrop-filter:blur(8px);-webkit-backdrop
 .form-grid .full{grid-column:1/-1}
 .form-grid :is(input,select,textarea){width:100%;min-width:0;padding:11px 14px;border:1px solid #d9d3c3;border-radius:12px;background:#fffdf9;font-size:15px;line-height:1.4;color:var(--ink);transition:border-color .2s,box-shadow .2s}
 .form-grid :is(input,select,textarea):hover{border-color:#c6bda8}
-.form-grid :is(input,select,textarea):focus{outline:0;border-color:var(--sage);box-shadow:0 0 0 4px #66744f24}
+.form-grid :is(input,select,textarea):focus{outline:0;border-color:var(--sage);box-shadow:0 0 0 4px #52605224}
 .form-grid input:user-invalid{border-color:#b95f49}
 .form-grid select:disabled{background:var(--cream);color:var(--muted);opacity:1}
 .booking-price{margin:22px 0 12px;padding:14px 18px;border-radius:14px;background:var(--sage-pale);font-size:14.5px;line-height:1.7;color:var(--sage-dark)}
@@ -784,7 +785,7 @@ dialog::backdrop{background:#1d2a2266;backdrop-filter:blur(8px);-webkit-backdrop
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js-ready .reveal{opacity:1;transform:none}
-  .breathing-button.breathing .breath-core{background:#cfdcc3}
+  .breathing-button.breathing .breath-core{background:var(--sage-hover)}
 }
 @media print{
   .announcement,.header,.mobile-nav,.button,.text-link,.breath-experience,.hero-media-toggle,dialog{display:none!important}
