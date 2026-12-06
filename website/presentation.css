@@ -125,6 +125,13 @@ body{background:var(--paper);font-size:17px}
 
 html{scroll-behavior:auto}
 
+@media(max-width:640px){
+  .header .brand{width:min(236px,calc(100% - 58px))}
+  .header .brand>span{padding-inline-start:30%;margin-top:8px;font-size:10px;text-align:start}
+  .header .header-book{display:none}
+  .header .menu-toggle{margin-inline-start:auto}
+}
+
 .about-moment--personal img{display:block;width:min(100%,320px);height:auto;aspect-ratio:auto;object-fit:contain;border-radius:5px}
 
 .cacao-partner{margin-top:36px;padding:clamp(18px,3vw,26px);border:1px solid #c5cdbf;border-radius:20px;max-width:540px;background:var(--sage-surface)}
