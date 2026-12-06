@@ -769,6 +769,8 @@ dialog::backdrop{background:#1d2a2266;backdrop-filter:blur(8px);-webkit-backdrop
   .service-page-media img{max-height:320px}
   .service-page-media:is(.service-page-media--sepia,.service-page-media--kakao){flex-direction:column;align-items:center}
   .service-page-media:is(.service-page-media--sepia,.service-page-media--kakao) img{max-height:380px!important}
+  .service-page-media--sepia{padding:12px;border:1px solid #eac3bd}
+  .service-page-media--sepia img{border-radius:12px}
   .service-page .detail-section{margin-top:36px;padding-top:30px}
   .service-page .detail-body>p:not(.eyebrow):not(.detail-subtitle):not(.price-note):not(.medical-note):not(.service-page-location){font-size:15.5px}
   .service-page-footer>span+a{margin-left:0}
