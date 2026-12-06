@@ -70,6 +70,13 @@ body{background:var(--paper);font-size:17px}
 .workshop-when{background:none;padding:0}
 .pair-section{background:#f5efe5;border:0}
 .pair-section::before,.pair-section::after{display:none}
+.pair-copy{padding:clamp(20px,3vw,34px);border:1px solid #c5cdbf;border-radius:20px;background:#d0d6ca}
+.pair-copy h2{color:var(--ink)}
+.pair-copy h2 em,.pair-copy .eyebrow{color:var(--gold-deep)}
+.pair-copy>p:not(.eyebrow),.pair-details-content p,.pair-facts>span{color:#394638}
+.pair-details,.pair-facts>span+span{border-color:#aab4a5}
+.pair-copy .flyer-link{width:fit-content;margin:12px 0 0}
+.pair-copy .button[data-book="paar"]{display:flex;width:fit-content;max-width:100%}
 .pair-images figure,.pair-images figure+figure{border-radius:5px;transform:none;box-shadow:none}
 .kennenlernen-section{background:#eff0e6}
 .kennenlernen-details{background:transparent;border:0;border-left:1px solid #cbd0b9;border-radius:0;padding-left:40px}
@@ -129,8 +136,9 @@ html{scroll-behavior:auto}
 .cacao-partner strong{color:var(--ink);white-space:nowrap}
 .cacao-partner-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin:18px 0}
 .cacao-partner-links .text-link{font-size:15px}
-.cacao-partner-links .cacao-partner-contact{padding:8px 15px;border:1px solid #c09288;border-radius:20px;background:#eac3bd;color:#422c29}
-.cacao-partner-links .cacao-partner-contact:hover{background:#e2b3ad}
+.cacao-partner-links .cacao-partner-contact{padding:8px 15px;border-radius:20px}
+.cacao-partner-links .cacao-partner-contact,.pair-copy .button[data-book="paar"]{border:1px solid #c09288;background:#eac3bd;color:#422c29}
+.cacao-partner-links .cacao-partner-contact:hover,.pair-copy .button[data-book="paar"]:hover{background:#e2b3ad}
 
 .breath-offer{display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1fr);gap:clamp(32px,6vw,72px);align-items:start;margin:52px 0 40px;padding-bottom:40px;border-bottom:1px solid var(--line)}
 .breath-offer figure{margin:0}.breath-offer-photo{max-width:310px}
