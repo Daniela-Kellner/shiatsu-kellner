@@ -574,8 +574,8 @@ dialog::backdrop{background:#1d2a2266;backdrop-filter:blur(8px);-webkit-backdrop
 .service-page-media img{width:100%;min-width:0;max-height:460px;object-position:32% 48%}
 .service-page-media:has(img+img) img{width:calc(50% - 6px)}
 .service-page-media img[src$=".svg"]{height:auto;max-height:none;object-fit:contain}
-.service-page-media--sepia{justify-content:center;background:#f1e9dc}
-.service-page-media--sepia img{width:auto;max-width:100%;max-height:520px;filter:var(--sepia)}
+.service-page-media--sepia{justify-content:center;background:#f5eae5}
+.service-page-media--sepia img{width:auto;max-width:100%;max-height:520px;filter:sepia(.14) brightness(1.05)}
 .service-page-media--kakao{justify-content:center;background:var(--cream)}
 .service-page-media--kakao img{width:auto;max-width:100%;max-height:520px!important}
 .service-page .detail-body{padding:0}
