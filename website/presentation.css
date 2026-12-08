@@ -70,6 +70,9 @@ body{background:var(--paper);font-size:17px}
 .current-workshop-photo img{border:0;border-radius:4px;box-shadow:none}
 .current-workshop h2{font-size:48px;line-height:1.1}
 .workshop-when{background:none;padding:0}
+.energy-workshop{background:var(--sage-panel)}
+.energy-workshop .current-workshop-photo{width:100%;max-width:320px}
+.energy-workshop .workshop-summary{margin-bottom:16px}
 .pair-section{background:#f5efe5;border:0}
 .pair-section::before,.pair-section::after{display:none}
 .pair-copy{padding:clamp(20px,3vw,34px);border:1px solid #c5cdbf;border-radius:20px;background:var(--sage-surface)}
