@@ -225,9 +225,17 @@ body.home-page {
   --offer-panel: #f6e8ec;
   --offer-accent: #945c6b;
 }
+.home-page #angebot .offer-card:has([data-offer="kinder"]) {
+  --offer-panel: #f7efd0;
+  --offer-accent: #aa8b50;
+}
+.home-page #angebot .offer-card--without-photo:has([data-offer="kinder"]) {
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
 .home-page #angebot .offer-card:has(
   [data-offer="shiatsu"], [data-offer="mental"],
-  [data-offer="moxa"], [data-offer="schwangerschaft"]
+  [data-offer="moxa"], [data-offer="schwangerschaft"], [data-offer="kinder"]
 ) > .offer-content {
   box-sizing: border-box;
   min-width: 0;
