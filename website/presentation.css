@@ -237,3 +237,21 @@ body.home-page {
   background: var(--offer-panel);
   overflow-wrap: anywhere;
 }
+
+/* Link aus der persönlichen Vorstellung */
+.home-page .welcome .button.welcome-link {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 12px;
+  background: #dce7d7;
+  border: 1px solid #a4b49e;
+  color: #38332f;
+  white-space: normal;
+  text-align: center;
+}
+.home-page .welcome .button.welcome-link:hover {
+  background: #cfdfca;
+  border-color: #9eaf98;
+}
+.home-page .welcome .button.welcome-link > span { display: inline; }
