@@ -207,3 +207,33 @@ body.home-page {
   background: #c797a0;
   border-color: #a6717c;
 }
+
+/* Farbflächen für die Angebote auf der Startseite */
+.home-page #angebot .offer-card:has([data-offer="shiatsu"]) {
+  --offer-panel: #eaf0e7;
+  --offer-accent: #9eaf98;
+}
+.home-page #angebot .offer-card:has([data-offer="mental"]) {
+  --offer-panel: #f0eaf3;
+  --offer-accent: #775f84;
+}
+.home-page #angebot .offer-card:has([data-offer="moxa"]) {
+  --offer-panel: #f5eadc;
+  --offer-accent: #916638;
+}
+.home-page #angebot .offer-card:has([data-offer="schwangerschaft"]) {
+  --offer-panel: #f6e8ec;
+  --offer-accent: #945c6b;
+}
+.home-page #angebot .offer-card:has(
+  [data-offer="shiatsu"], [data-offer="mental"],
+  [data-offer="moxa"], [data-offer="schwangerschaft"]
+) > .offer-content {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: clamp(16px, 2.4vw, 32px);
+  border-inline-start: 4px solid var(--offer-accent);
+  border-radius: 6px;
+  background: var(--offer-panel);
+  overflow-wrap: anywhere;
+}
