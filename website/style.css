@@ -578,7 +578,7 @@ dialog::backdrop{background:#1d2a2266;backdrop-filter:blur(8px);-webkit-backdrop
 .service-page-media img[src$=".svg"]{height:auto;max-height:none;object-fit:contain}
 .service-page-media--sepia{justify-content:center}
 .service-page-media--sepia img{width:auto;max-width:100%;max-height:520px}
-.offer-card--pregnancy .pregnancy-image,.detail-media-frame--pregnancy,.service-page-media--sepia{padding:12px;border:1px solid #eac3bd;background:#f5eae5}
+.service-page-media--sepia{background:transparent;box-shadow:none}
 .offer-card--pregnancy .pregnancy-image img,.detail-media--pregnancy,.service-page-media--sepia img{filter:var(--sepia)}
 .offer-card--pregnancy .pregnancy-image img,.detail-media--pregnancy,.service-page-media--sepia img{border-radius:12px}
 .service-page-media--kakao{justify-content:center;background:var(--cream)}
