@@ -273,7 +273,16 @@ body.home-page {
   display: grid;
   grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(24px, 5vw, 64px);
+  gap: clamp(20px, 4vw, 48px);
+  padding: clamp(16px, 4.5vw, 48px);
+  background-color: #faefeb;
+  background-image:
+    radial-gradient(ellipse at 2% 12%, #dd9ea878, transparent 56%),
+    radial-gradient(ellipse at 83% 95%, #d193a266, transparent 58%),
+    radial-gradient(ellipse at 65% 3%, #fff8f1 4%, transparent 57%),
+    radial-gradient(ellipse at 19% 103%, #efc3b880, transparent 60%),
+    repeating-linear-gradient(123deg, #7d425405 0 1px, transparent 1px 5px);
+  border-radius: 12px;
 }
 .travel-story h2 {
   margin: 0 0 .45em;
