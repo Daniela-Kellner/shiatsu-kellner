@@ -375,3 +375,36 @@ body.home-page {
   margin-bottom: 12px;
 }
 .home-page #angebot .offer-image--kindermental img { object-fit: contain; }
+
+/* Die Atemübung steht unter dem Einstieg, rechts öffnet sich der Blick aufs Meer. */
+.home-page .pause-section {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+  grid-template-areas: "intro photo" "exercise photo";
+  column-gap: clamp(24px, 5vw, 64px);
+  row-gap: clamp(20px, 3vw, 36px);
+}
+.pause-intro { grid-area: intro; }
+.pause-photo {
+  grid-area: photo;
+  width: min(100%, 450px);
+  min-width: 0;
+  justify-self: center;
+  margin: 0;
+}
+.pause-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.home-page .pause-section .breath-experience { grid-area: exercise; }
+@media (max-width: 850px) {
+  .home-page .pause-section {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "exercise" "photo";
+    text-align: center;
+    justify-items: center;
+  }
+  .home-page .pause-intro .eyebrow { justify-content: center; }
+  .pause-photo { width: min(100%, 340px); }
+}
