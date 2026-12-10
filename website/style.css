@@ -850,3 +850,21 @@ body{width:100%;min-width:0;max-width:100%;overscroll-behavior-x:none}
 @media(max-width:1000px),(hover:none),(pointer:coarse){
   html,body{touch-action:pan-y pinch-zoom}
 }
+
+/* Der Bildausschnitt beim Kindermentaltraining soll vollständig sichtbar sein. */
+.detail-media--kindermental,
+.service-page-media--kindermental img {
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+}
+.detail-media--kindermental {
+  display: block;
+  max-width: 650px;
+  margin-inline: auto;
+  filter: none;
+}
+.service-page-media--kindermental {
+  max-width: 650px;
+  margin-inline: auto;
+}

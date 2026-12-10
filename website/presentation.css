@@ -245,10 +245,6 @@ body.home-page {
   --lasur-rechts: #e6a8b8b0;
   --lasur-mitte: #f4d47b80;
 }
-.home-page #angebot .offer-card--without-photo:has([data-offer="kinder"]) {
-  padding-inline-start: 0;
-  border-inline-start: 0;
-}
 .home-page #angebot .offer-card:has(
   [data-offer="shiatsu"], [data-offer="mental"],
   [data-offer="moxa"], [data-offer="schwangerschaft"], [data-offer="kinder"]
@@ -355,3 +351,9 @@ body.home-page {
     radial-gradient(ellipse at 93% 92%, var(--lasur-rechts) 0%, transparent 68%),
     radial-gradient(ellipse at 24% 100%, var(--lasur-mitte) 0%, transparent 63%);
 }
+
+.home-page #angebot .additional-offers .offer-image--kindermental {
+  aspect-ratio: 490 / 368;
+  margin-bottom: 12px;
+}
+.home-page #angebot .offer-image--kindermental img { object-fit: contain; }

@@ -227,7 +227,7 @@ const offerDetails = {
     medicalNote:'Meine Begleitung ergänzt die Betreuung durch Hebamme und Ärztin oder Arzt. Sie ersetzt keine medizinische oder geburtshilfliche Versorgung.'
   },
   kindermental: {
-    title:'Kinder & Jugendliche', eyebrow:'MENTALTRAINING & GANZHEITLICHE BEGLEITUNG', image:'', alt:'',
+    title:'Kinder & Jugendliche', eyebrow:'MENTALTRAINING & GANZHEITLICHE BEGLEITUNG', image:'gallery/wm-20261210/kindermentaltraining-im-gruenen.jpg', alt:'Eine Jugendliche sitzt mit geschlossenen Augen auf einer rosa Matte im Grünen',
     subtitle:'Mit Vertrauen wachsen. Sich selbst treu bleiben.',
     paragraphs:[
       'Kinder begegnen der Welt oft mit einer besonderen Offenheit, Ehrlichkeit und Feinfühligkeit. Diese Qualitäten zu bewahren und sie darin zu stärken, ihrer Wahrnehmung zu vertrauen und ihren eigenen Wert zu spüren, liegt mir besonders am Herzen.',
@@ -265,7 +265,7 @@ for (const trigger of qsa('[data-offer]')) {
     const key = trigger.dataset.offer;
     const o = offerDetails[key];
     const isPregnancy = key === 'schwangerschaft';
-    const media = o.extraImage ? `<div class="detail-media-group${key === 'schwangerschaft' ? ' detail-media-group--pregnancy' : key === 'kakao' ? ' detail-media-group--kakao' : key === 'moxa' ? ' detail-media-group--moxa' : ''}"><img class="detail-media" src="assets/${o.image}" alt="${o.alt}"><img class="detail-media detail-media--scar" src="assets/${o.extraImage}" alt="${o.extraAlt}"></div>` : o.image ? `<img class="detail-media${key === 'shiatsu' ? ' detail-media--shiatsu' : key === 'mental' ? ' detail-media--mental' : key === 'kakao' ? ' detail-media--kakao' : key === 'schwangerschaft' ? ' detail-media--pregnancy' : (key === 'kinder' || key === 'kindermental') ? ' detail-media--children' : ''}" src="assets/${o.image}" alt="${o.alt}">` : '';
+    const media = o.extraImage ? `<div class="detail-media-group${key === 'schwangerschaft' ? ' detail-media-group--pregnancy' : key === 'kakao' ? ' detail-media-group--kakao' : key === 'moxa' ? ' detail-media-group--moxa' : ''}"><img class="detail-media" src="assets/${o.image}" alt="${o.alt}"><img class="detail-media detail-media--scar" src="assets/${o.extraImage}" alt="${o.extraAlt}"></div>` : o.image ? `<img class="detail-media${key === 'shiatsu' ? ' detail-media--shiatsu' : key === 'mental' ? ' detail-media--mental' : key === 'kakao' ? ' detail-media--kakao' : key === 'schwangerschaft' ? ' detail-media--pregnancy' : key === 'kindermental' ? ' detail-media--kindermental' : key === 'kinder' ? ' detail-media--children' : ''}" src="assets/${o.image}" alt="${o.alt}">` : '';
     const framedMedia = isPregnancy && media ? `<div class="detail-media-frame--pregnancy">${media}</div>` : media;
     const priceList = o.prices.length ? `<dl class="treatment-prices treatment-prices--detail">${o.prices.map(([label,amount])=>`<div><dt>${label}</dt><dd>${amount} €</dd></div>`).join('')}</dl><p class="price-note">Standardpreise · Aktionen werden gesondert ausgewiesen.</p>` : '';
     const firstTreatment = key === 'shiatsu' ? '<button class="button" data-book="shiatsu-erst">Erstbehandlung anfragen ↗</button>' : '';
