@@ -331,6 +331,11 @@ body.home-page {
   gap: clamp(18px, 3vw, 36px);
   margin-top: clamp(28px, 5vw, 56px);
 }
+.travel-story .reise-bildfolge > figure:not(.reise-brandung, .reise-schlussbild) img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center bottom;
+}
 .travel-story .reise-brandung,
 .travel-story .reise-schlussbild { grid-column: 1 / -1; }
 .travel-story .reise-brandung picture { display: block; }
