@@ -151,18 +151,34 @@ html{scroll-behavior:auto}
 .cacao-partner-links .text-link{font-size:15px}
 .cacao-partner-links .cacao-partner-contact{padding:8px 15px;border-radius:20px}
 
-.breath-offer{display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1fr);gap:clamp(32px,6vw,72px);align-items:start;margin:52px 0 40px;padding-bottom:40px;border-bottom:1px solid var(--line)}
-.breath-offer figure{margin:0}.breath-offer-photo{max-width:380px}
+.breath-offer {
+  --lasur-grund: #edf2e8;
+  --lasur-links: #b7ceb482;
+  --lasur-rechts: #efd38e85;
+  --lasur-mitte: #ccddc283;
+  --muted: #4a5143;
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+  column-gap: clamp(24px, 5vw, 56px);
+  row-gap: clamp(22px, 3.5vw, 40px);
+  align-items: start;
+  margin: clamp(44px, 6vw, 72px) 0 40px;
+  padding: clamp(20px, 5vw, 54px);
+  border-radius: 20px;
+}
+.breath-offer-heading { grid-column: 1 / -1; }
+.breath-offer-heading .eyebrow { margin-bottom: 12px; }
+.breath-offer figure{margin:0}
 .breath-offer img{display:block;width:100%;height:auto;border-radius:5px}
 .breath-offer figcaption{font:italic 17px/1.5 var(--serif);color:var(--muted);margin-top:12px}
-.breath-offer h3{font:400 clamp(32px,3.6vw,44px)/1.15 var(--serif);margin-bottom:20px}
+.breath-offer h3{font:400 clamp(34px,5vw,58px)/1.05 var(--serif);margin:0;overflow-wrap:anywhere}
 .breath-offer-copy>p:not(.eyebrow),.breath-offer-details p{font-size:16px;line-height:1.85;color:var(--muted);margin-bottom:18px}
 .breath-offer-copy .breath-offer-lead{font:400 25px/1.4 var(--serif)!important;color:var(--ink-soft)!important}
-.breath-offer-details{border-block:1px solid var(--line-soft);margin:24px 0}
+.breath-offer-details{border-block:1px solid #aeb8a1;margin:24px 0}
 .breath-offer-details summary{cursor:pointer;padding:16px 0;font-size:16px;color:var(--ink)}
 .breath-offer-details>div{padding-top:8px;padding-bottom:24px}
 .breath-offer-landscape{max-width:300px;margin-top:24px!important}
-@media(max-width:700px){.breath-offer{grid-template-columns:1fr;gap:28px}.breath-offer-photo{max-width:none}.breath-offer h3{font-size:34px}}
+@media(max-width:700px){.breath-offer{grid-template-columns:minmax(0,1fr);gap:22px}}
 
 .breath-offer-photo-frame{overflow:hidden;border-radius:5px}
 @media(prefers-reduced-motion:no-preference){
@@ -258,7 +274,8 @@ body.home-page {
 }
 
 /* Link aus der persönlichen Vorstellung */
-.home-page .welcome .button.welcome-link {
+.home-page .welcome .button.welcome-link,
+.home-page .breath-offer .button.breath-offer-inquiry {
   display: inline-flex;
   width: fit-content;
   max-width: 100%;
@@ -269,7 +286,8 @@ body.home-page {
   white-space: normal;
   text-align: center;
 }
-.home-page .welcome .button.welcome-link:hover {
+.home-page .welcome .button.welcome-link:hover,
+.home-page .breath-offer .button.breath-offer-inquiry:hover {
   background: #cfdfca;
   border-color: #9eaf98;
 }
@@ -338,7 +356,7 @@ body.home-page {
   --lasur-mitte: #f3d9b786;
 }
 .home-page .welcome::before,
-.home-page :is(.current-workshop, .pair-section, .pair-copy, .kennenlernen-section, .pause-section, .contact-section, .cacao-partner),
+.home-page :is(.current-workshop, .pair-section, .pair-copy, .kennenlernen-section, .pause-section, .contact-section, .cacao-partner, .breath-offer),
 .home-page #angebot .offer-card:has(
   [data-offer="shiatsu"], [data-offer="mental"],
   [data-offer="moxa"], [data-offer="schwangerschaft"], [data-offer="kinder"]
