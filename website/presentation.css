@@ -188,15 +188,21 @@ html{scroll-behavior:auto}
 /* Farbgestaltung der Startseite */
 body.home-page {
   --paper: #fffefa;
-  --welcome-beige: #f3eadc;
 }
 .home-page .header {
   background: #fffefaf5;
 }
 .home-page .welcome {
-  background: var(--welcome-beige);
-  box-shadow: 0 0 0 100vmax var(--welcome-beige);
-  clip-path: inset(0 -100vmax);
+  position: relative;
+  isolation: isolate;
+}
+.home-page .welcome::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline: calc((100% - 100vw) / 2);
+  pointer-events: none;
 }
 .home-page .hero .button.button-rose {
   background: #d6abb3;
@@ -210,24 +216,34 @@ body.home-page {
 
 /* Farbflächen für die Angebote auf der Startseite */
 .home-page #angebot .offer-card:has([data-offer="shiatsu"]) {
-  --offer-panel: #eaf0e7;
-  --offer-accent: #9eaf98;
+  --lasur-grund: #ecf2e8;
+  --lasur-links: #b8cdb46e;
+  --lasur-rechts: #d2dbb77d;
+  --lasur-mitte: #d8e6d687;
 }
 .home-page #angebot .offer-card:has([data-offer="mental"]) {
-  --offer-panel: #f0eaf3;
-  --offer-accent: #775f84;
+  --lasur-grund: #f4edf5;
+  --lasur-links: #c4b0d27d;
+  --lasur-rechts: #e3b9c870;
+  --lasur-mitte: #ddd3e787;
 }
 .home-page #angebot .offer-card:has([data-offer="moxa"]) {
-  --offer-panel: #f5eadc;
-  --offer-accent: #916638;
+  --lasur-grund: #faf1e6;
+  --lasur-links: #d9af8175;
+  --lasur-rechts: #efbe9b75;
+  --lasur-mitte: #e8d4af87;
 }
 .home-page #angebot .offer-card:has([data-offer="schwangerschaft"]) {
-  --offer-panel: #f6e8ec;
-  --offer-accent: #945c6b;
+  --lasur-grund: #fcf2ef;
+  --lasur-links: #e5b3bc79;
+  --lasur-rechts: #edc5b579;
+  --lasur-mitte: #edcad380;
 }
 .home-page #angebot .offer-card:has([data-offer="kinder"]) {
-  --offer-panel: #f7efd0;
-  --offer-accent: #aa8b50;
+  --lasur-grund: #fffaf3;
+  --lasur-links: #eda87b8c;
+  --lasur-rechts: #e6a8b8b0;
+  --lasur-mitte: #f4d47b80;
 }
 .home-page #angebot .offer-card--without-photo:has([data-offer="kinder"]) {
   padding-inline-start: 0;
@@ -240,9 +256,8 @@ body.home-page {
   box-sizing: border-box;
   min-width: 0;
   padding: clamp(16px, 2.4vw, 32px);
-  border-inline-start: 4px solid var(--offer-accent);
-  border-radius: 6px;
-  background: var(--offer-panel);
+  --muted: #595148;
+  border-radius: 12px;
   overflow-wrap: anywhere;
 }
 
@@ -310,4 +325,33 @@ body.home-page {
 }
 @media (max-width: 430px) {
   .travel-story .reise-bildfolge { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Fließende Lasuren für die farbigen Flächen der Startseite */
+.home-page :is(.energy-workshop, .pair-copy, .kennenlernen-section, .pause-section, .contact-section, .cacao-partner) {
+  --lasur-grund: #edf2e8;
+  --lasur-links: #b7cbb16e;
+  --lasur-rechts: #c8d6a980;
+  --lasur-mitte: #d3e2d087;
+}
+.home-page .welcome::before,
+.home-page :is(.current-workshop:not(.energy-workshop), .pair-section) {
+  --lasur-grund: #faf2e7;
+  --lasur-links: #e2c29a73;
+  --lasur-rechts: #eac1a268;
+  --lasur-mitte: #f3d9b786;
+}
+.home-page .welcome::before,
+.home-page :is(.current-workshop, .pair-section, .pair-copy, .kennenlernen-section, .pause-section, .contact-section, .cacao-partner),
+.home-page #angebot .offer-card:has(
+  [data-offer="shiatsu"], [data-offer="mental"],
+  [data-offer="moxa"], [data-offer="schwangerschaft"], [data-offer="kinder"]
+) > .offer-content {
+  background-color: var(--lasur-grund);
+  background-image:
+    repeating-linear-gradient(123deg, #6d4c3a04 0 1px, transparent 1px 5px),
+    radial-gradient(ellipse at 63% 0%, #fffdf6de 0%, transparent 58%),
+    radial-gradient(ellipse at 8% 18%, var(--lasur-links) 3%, transparent 65%),
+    radial-gradient(ellipse at 93% 92%, var(--lasur-rechts) 0%, transparent 68%),
+    radial-gradient(ellipse at 24% 100%, var(--lasur-mitte) 0%, transparent 63%);
 }
