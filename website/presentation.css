@@ -154,10 +154,10 @@ html{scroll-behavior:auto}
 .cacao-partner-links .cacao-partner-contact{padding:8px 15px;border-radius:20px}
 
 .breath-offer {
-  --lasur-grund: #edf2e8;
-  --lasur-links: #b7ceb482;
-  --lasur-rechts: #efd38e85;
-  --lasur-mitte: #ccddc283;
+  --lasur-grund: #f3f5ef;
+  --lasur-links: #b9c9b23d;
+  --lasur-rechts: #e2d9be3d;
+  --lasur-mitte: #d7e1d24d;
   --muted: #4a5143;
   display: grid;
   grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
@@ -290,34 +290,34 @@ body.home-page {
 
 /* Farbflächen für die Angebote auf der Startseite */
 .home-page #angebot .offer-card:has([data-offer="shiatsu"]) {
-  --lasur-grund: #ecf2e8;
-  --lasur-links: #b8cdb46e;
-  --lasur-rechts: #d2dbb77d;
-  --lasur-mitte: #d8e6d687;
+  --lasur-grund: #f3f6ef;
+  --lasur-links: #b7c8b23c;
+  --lasur-rechts: #d6dac43d;
+  --lasur-mitte: #e0e7dc4d;
 }
 .home-page #angebot .offer-card:has([data-offer="mental"]) {
-  --lasur-grund: #f4edf5;
-  --lasur-links: #c4b0d27d;
-  --lasur-rechts: #e3b9c870;
-  --lasur-mitte: #ddd3e787;
+  --lasur-grund: #f7f3f6;
+  --lasur-links: #c5b7cd3c;
+  --lasur-rechts: #dbc2ca3d;
+  --lasur-mitte: #e8dee84d;
 }
 .home-page #angebot .offer-card:has([data-offer="moxa"]) {
-  --lasur-grund: #faf1e6;
-  --lasur-links: #d9af8175;
-  --lasur-rechts: #efbe9b75;
-  --lasur-mitte: #e8d4af87;
+  --lasur-grund: #f8f5ee;
+  --lasur-links: #c9a98e32;
+  --lasur-rechts: #dfc4ad3b;
+  --lasur-mitte: #ece1d34d;
 }
 .home-page #angebot .offer-card:has([data-offer="schwangerschaft"]) {
-  --lasur-grund: #fcf2ef;
-  --lasur-links: #e5b3bc79;
-  --lasur-rechts: #edc5b579;
-  --lasur-mitte: #edcad380;
+  --lasur-grund: #fbf5f2;
+  --lasur-links: #d9b2b938;
+  --lasur-rechts: #e7cdc842;
+  --lasur-mitte: #f0e2db52;
 }
 .home-page #angebot .offer-card:has([data-offer="kinder"]) {
-  --lasur-grund: #fffaf3;
-  --lasur-links: #eda87b8c;
-  --lasur-rechts: #e6a8b8b0;
-  --lasur-mitte: #f4d47b80;
+  --lasur-grund: #fcf7ef;
+  --lasur-links: #e1b5a140;
+  --lasur-rechts: #e6c6bd40;
+  --lasur-mitte: #f3e5d34d;
 }
 .home-page #angebot .offer-card:has(
   [data-offer="shiatsu"], [data-offer="mental"],
