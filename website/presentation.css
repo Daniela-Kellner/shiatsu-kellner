@@ -210,6 +210,40 @@ body.home-page {
 .home-page .header {
   background: #fffefaf5;
 }
+.home-page .hero {
+  isolation: isolate;
+  overflow: visible;
+}
+.home-page .hero::before,
+.home-page .hero::after {
+  display: block;
+  inset: 0 calc((100% - 100vw) / 2);
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  filter: none;
+}
+.home-page .hero::before {
+  background:
+    linear-gradient(0deg, var(--paper), transparent 17%),
+    radial-gradient(ellipse at 82% 15%, #f2dfd8bb, transparent 61%),
+    radial-gradient(ellipse at 93% 68%, #dfe5d4dd, transparent 49%),
+    radial-gradient(ellipse at 7% 22%, #edc9c4, #f2d9d4db 29%, transparent 71%),
+    linear-gradient(108deg, #f3e7df, #faf7f1 62%, #f1e7dd);
+}
+.home-page .hero::after {
+  background: var(--grain) repeat;
+  mask-image: linear-gradient(#000 77%, transparent 99%);
+}
+@media (max-width: 700px) {
+  .home-page .hero::before {
+    background:
+      linear-gradient(0deg, var(--paper), transparent 15%),
+      radial-gradient(ellipse at 5% 8%, #edc9c4, #f3ded6aa 29%, transparent 60%),
+      radial-gradient(ellipse at 100% 69%, #dce4d2, transparent 58%),
+      #faf6ee;
+  }
+}
 .home-page .welcome {
   position: relative;
   isolation: isolate;
@@ -223,13 +257,13 @@ body.home-page {
   pointer-events: none;
 }
 .home-page .hero .button.button-rose {
-  background: #d6abb3;
-  border-color: #b3838c;
+  background: #ca999e;
+  border-color: #a8737a;
   color: #38262d;
 }
 .home-page .hero .button.button-rose:hover {
-  background: #c797a0;
-  border-color: #a6717c;
+  background: #bd888f;
+  border-color: #995f68;
 }
 
 /* Farbflächen für die Angebote auf der Startseite */
