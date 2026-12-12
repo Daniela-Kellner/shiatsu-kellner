@@ -57,9 +57,14 @@ function updateBookingPrice() {
 }
 
 function openBooking(service, opener) {
+  if (location.protocol !== 'https:') {
+    location.assign('https://shiatsu-kellner.at/#kontakt');
+    return;
+  }
   serviceSelect.value = [...serviceSelect.options].some(o => o.value === service) ? service : 'shiatsu';
   syncService();
   qs('#mail-fallback').hidden = true;
+  qs('#booking-result').hidden = true;
   showDialog(bookingDialog, opener);
 }
 
@@ -326,7 +331,7 @@ qs('[data-flyer]').addEventListener('click', e => {
 
 const legalContent = {
   impressum: '<h2>Impressum</h2><p><strong>Shiatsu-Praxis Daniela Kellner</strong><br>Inhaberin und Medieninhaberin: Daniela Kellner<br>Unternehmensanschrift:<br>Buchkogelstraße 46/2<br>8072 Fernitz-Mellach, Österreich</p><p>Telefon: <a href="tel:+436641034409">+43 664 1034409</a><br>E-Mail: <a href="mailto:daniela@shiatsu-kellner.at">daniela@shiatsu-kellner.at</a></p><p><strong>Behandlungen nach Vereinbarung</strong><br>Derzeit im Seminarhaus am Eckhof, Murbergstraße 155, 8072 Fernitz-Mellach.<br>Der Ort deines Termins wird persönlich vereinbart.</p><p><strong>Gewerbebezeichnung</strong><br>Massage, eingeschränkt auf Shiatsu.</p><p><strong>Inhaltliche Ausrichtung</strong><br>Informationen über die Praxis, Shiatsu, Mentaltraining, Bewusstseinsarbeit, Rituale und Veranstaltungen von Daniela Kellner.</p><p><strong>Inhalte und Bildmaterial</strong><br>Inhalte und Bildmaterial werden von Daniela Kellner bereitgestellt. Rechte Dritter, insbesondere an der Website-Gestaltung und an gesondert gekennzeichneten Materialien, bleiben unberührt.</p><p><strong>Kammerzugehörigkeit</strong><br>Wirtschaftskammer Steiermark, Landesinnung der Fußpfleger, Kosmetiker und Masseure.</p><p><strong>Gewerbebehörde</strong><br>Bezirkshauptmannschaft Graz-Umgebung.</p><p><strong>Berufsrecht</strong><br>Gewerbeordnung 1994 und die einschlägigen Vorschriften für das Massagegewerbe, abrufbar im <a href="https://www.ris.bka.gv.at/">Rechtsinformationssystem des Bundes</a>.</p><p><a href="impressum/">Impressum als eigene Seite öffnen</a> · <a href="agb/">AGB</a></p>',
-  datenschutz: '<p class="eyebrow">DEINE DATEN</p><h2 id="detail-title">Datenschutz im Entwurf</h2><p>Schriften und Bilder werden mit der Seite ausgeliefert. Externe Karten und Instagram werden erst geöffnet, wenn du auf den jeweiligen Link klickst.</p><p><strong>Einfacher Aufrufzähler:</strong> Beim Laden einer mit dem Zähler versehenen Seite auf shiatsu-kellner.at wird mit aktiviertem JavaScript eine leere Zählmeldung an denselben Webspace bei World4You gesendet. Der Zähler speichert ausschließlich das Datum nach Wiener Zeit und die Anzahl der Aufrufe pro Tag für 400 Tage. Er setzt keine Cookies und speichert keine IP-Adressen, Besucherkennungen, Herkunftsseiten oder Formularinhalte. Auch erneutes Laden zählt. Bekannte automatische Aufrufe werden ausgelassen; die Zahlen sind keine exakte Anzahl unterschiedlicher Menschen. Die Übersicht ist durch Danielas persönlichen Statistik-Zugang geschützt. Technisch erforderliche Serverprotokolle des Hostinganbieters sind von diesem Zähler unabhängig.</p><p><strong>Terminanfrage:</strong> Deine Formulareingaben werden durch diese Seite weder in einer Datenbank noch im lokalen Browserspeicher gespeichert. Nach deinem Klick auf „Anfrage als E-Mail vorbereiten“ stehen sie dir als Text und als Link zu deinem Mailprogramm zur Verfügung. Erst wenn du die E-Mail dort selbst absendest, erhält Daniela deine Anfrage.</p><p>Verantwortliche für die Bearbeitung deiner versendeten Anfrage ist Daniela Kellner, Buchkogelstraße 46/2, 8072 Fernitz-Mellach. Kontakt: <a href="mailto:daniela@shiatsu-kellner.at">daniela@shiatsu-kellner.at</a>. Die Daten dienen der Bearbeitung deines Terminwunsches.</p><p>Der private Hostingdienst verarbeitet technisch erforderliche Zugriffsdaten nach seinen eigenen Bedingungen. Diese Hinweise beschreiben die Funktion dieses Entwurfs. Für einen späteren öffentlichen Praxisauftritt ist eine vollständige, zum tatsächlich verwendeten System passende Datenschutzerklärung erforderlich.</p>'
+  datenschutz: '<p class="eyebrow">DEINE DATEN</p><h2 id="detail-title">Datenschutz im Entwurf</h2><p>Schriften und Bilder werden mit der Seite ausgeliefert. Externe Karten und Instagram werden erst geöffnet, wenn du auf den jeweiligen Link klickst.</p><p><strong>Einfacher Aufrufzähler:</strong> Beim Laden einer mit dem Zähler versehenen Seite auf shiatsu-kellner.at wird mit aktiviertem JavaScript eine leere Zählmeldung an denselben Webspace bei World4You gesendet. Der Zähler speichert ausschließlich das Datum nach Wiener Zeit und die Anzahl der Aufrufe pro Tag für 400 Tage. Er setzt keine Cookies und speichert keine IP-Adressen, Besucherkennungen, Herkunftsseiten oder Formularinhalte. Auch erneutes Laden zählt. Bekannte automatische Aufrufe werden ausgelassen; die Zahlen sind keine exakte Anzahl unterschiedlicher Menschen. Die Übersicht ist durch Danielas persönlichen Statistik-Zugang geschützt. Technisch erforderliche Serverprotokolle des Hostinganbieters sind von diesem Zähler unabhängig.</p><p><strong>Terminanfrage:</strong> Beim Absenden verarbeitet die Website deine Angaben und leitet sie per E-Mail an Daniela weiter. Die Nachricht wird nicht in einer Website-Datenbank gespeichert. Zum Schutz vor Mehrfachsendungen und Missbrauch werden vorübergehend technische Prüfsummen hinterlegt. Bei einem Versandfehler kannst du die Anfrage alternativ aus deinem E-Mail-Programm senden.</p><p>Verantwortliche für die Bearbeitung deiner versendeten Anfrage ist Daniela Kellner, Buchkogelstraße 46/2, 8072 Fernitz-Mellach. Kontakt: <a href="mailto:daniela@shiatsu-kellner.at">daniela@shiatsu-kellner.at</a>. Die Daten dienen der Bearbeitung deines Terminwunsches.</p><p>Der private Hostingdienst verarbeitet technisch erforderliche Zugriffsdaten nach seinen eigenen Bedingungen. Diese Hinweise beschreiben die Funktion dieses Entwurfs. Für einen späteren öffentlichen Praxisauftritt ist eine vollständige, zum tatsächlich verwendeten System passende Datenschutzerklärung erforderlich.</p>'
 };
 for (const button of qsa('[data-legal]')) {
   button.addEventListener('click', () => {
@@ -336,36 +341,88 @@ for (const button of qsa('[data-legal]')) {
 }
 qs('[data-privacy-inline]').addEventListener('click', () => {qs('#booking-privacy').hidden = !qs('#booking-privacy').hidden;});
 
+const bookingForm = qs('#booking-form');
+const bookingResult = qs('#booking-result');
+const bookingSubmit = qs('button[type="submit"]', bookingForm);
+let bookingPending = false;
+
 for (const eventName of ['input', 'change']) {
-  qs('#booking-form').addEventListener(eventName, () => {
+  bookingForm.addEventListener(eventName, () => {
     qs('#mail-fallback').hidden = true;
+    bookingResult.hidden = true;
     preparedText = '';
   });
 }
 
-qs('#booking-form').addEventListener('submit', e => {
-  e.preventDefault();
-  const form = e.currentTarget;
-  if (!form.reportValidity()) return;
-  const f = new FormData(form);
-  const value = name => String(f.get(name) || '').trim();
-  const service = serviceSelect.selectedOptions[0].text;
-  let date = value('datum');
+bookingForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (bookingPending || !bookingForm.reportValidity()) return;
+  const fields = new FormData(bookingForm);
+  const value = name => String(fields.get(name) || '').trim();
+  const date = value('datum');
   if (date && date < localToday) {
     dateInput.setCustomValidity('Bitte wähle heute oder ein zukünftiges Datum.');
     dateInput.reportValidity();
     return;
   }
-  dateInput.setCustomValidity('');
-  const dateLabel = date ? new Date(date + 'T12:00:00').toLocaleDateString('de-AT',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'}) : 'Besprechen wir persönlich';
-  const duration = serviceSelect.value === 'workshop' ? 'Nicht zutreffend – Workshop-Information' : serviceSelect.value === 'kennenlernen' ? '3 Termine à 90 Minuten' : durationSelect.value + ' Minuten';
-  preparedText = `Liebe Daniela,\n\nich interessiere mich für folgendes Angebot:\n${service}\n\nDauer: ${duration}\n${qs('#booking-price').textContent}\nWunschort: ${qs('#booking-location').selectedOptions[0].textContent}\nWunschdatum: ${dateLabel}\nWunschzeit: ${value('zeit') || 'Nach Vereinbarung'}\n\nMeine Kontaktdaten:\n${value('vorname')} ${value('nachname')}\nE-Mail: ${value('email')}\nTelefon: ${value('telefon')}\n\nRechnungsadresse:\n${value('strasse')}\n${value('plz')} ${value('wohnort')}\n\n${value('nachricht') ? 'Meine Nachricht:\n' + value('nachricht') + '\n\n' : ''}Mir ist bewusst, dass dies eine Anfrage ist und der Termin erst nach deiner persönlichen Bestätigung vereinbart ist. Du darfst meine angegebenen Daten zur Bearbeitung dieser Anfrage verwenden.\n\nLiebe Grüße\n${value('vorname')}`;
-  const href = `mailto:daniela@shiatsu-kellner.at?subject=${encodeURIComponent('Terminanfrage · ' + service)}&body=${encodeURIComponent(preparedText)}`;
-  qs('#mail-link').href = href;
-  qs('#prepared-request').value = preparedText;
-  qs('#mail-message').textContent = 'Deine Anfrage ist vorbereitet. Noch nichts versendet. Öffne dein Mailprogramm oder kopiere den Text.';
-  qs('#mail-fallback').hidden = false;
-  qs('#mail-fallback').scrollIntoView({behavior:'smooth', block:'nearest'});
+  const payload = {
+    firstName: value('vorname'),
+    lastName: value('nachname'),
+    email: value('email'),
+    phone: value('telefon'),
+    service: serviceSelect.selectedOptions[0].text,
+    duration: durationSelect.selectedOptions[0].text,
+    location: qs('#booking-location').selectedOptions[0].text,
+    date,
+    time: value('zeit'),
+    message: value('nachricht'),
+    website: value('website'),
+    consent: fields.has('einwilligung'),
+  };
+  bookingPending = true;
+  bookingSubmit.disabled = true;
+  qs('#mail-fallback').hidden = true;
+  bookingResult.hidden = false;
+  bookingResult.textContent = 'Deine Anfrage wird gesendet …';
+  bookingResult.scrollIntoView({block: 'nearest'});
+  const controller = new AbortController();
+  const deadline = setTimeout(() => controller.abort(), 15000);
+
+  try {
+    const response = await fetch(bookingForm.action, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
+    if (!response.ok || !(await response.json()).accepted) throw new Error('Anfrage nicht bestätigt');
+    bookingForm.reset();
+    syncService();
+    bookingResult.textContent = 'Danke! Deine Anfrage wurde entgegengenommen. Daniela meldet sich persönlich bei dir.';
+  } catch {
+    const lines = [
+      'Liebe Daniela,', '',
+      'Ich interessiere mich für: ' + payload.service,
+      'Dauer: ' + payload.duration,
+      'Wunschort: ' + payload.location,
+      'Wunschdatum: ' + (payload.date || 'Nach Vereinbarung'),
+      'Wunschzeit: ' + (payload.time || 'Nach Vereinbarung'), '',
+      'Name: ' + payload.firstName + ' ' + payload.lastName,
+      'E-Mail: ' + payload.email,
+      ...(payload.phone ? ['Telefon: ' + payload.phone] : []),
+      ...(payload.message ? ['', payload.message] : []),
+    ];
+    preparedText = lines.join('\n');
+    qs('#mail-link').href = `mailto:daniela@shiatsu-kellner.at?subject=${encodeURIComponent('Terminanfrage · ' + payload.service)}&body=${encodeURIComponent(preparedText)}`;
+    qs('#prepared-request').value = preparedText;
+    bookingResult.textContent = 'Der Versand ist gerade nicht bestätigt. Bitte versuche es erneut oder sende den vorbereiteten Text per E-Mail.';
+    qs('#mail-message').textContent = 'Beim Öffnen der E-Mail sendest du sie anschließend selbst ab.';
+    qs('#mail-fallback').hidden = false;
+  } finally {
+    clearTimeout(deadline);
+    bookingPending = false;
+    bookingSubmit.disabled = false;
+  }
 });
 dateInput.addEventListener('input', () => dateInput.setCustomValidity(''));
 qs('#copy-request').addEventListener('click', async () => {
