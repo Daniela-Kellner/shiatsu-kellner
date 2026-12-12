@@ -361,6 +361,10 @@ bookingForm.addEventListener('submit', event => {
     return;
   }
   const service = serviceSelect.selectedOptions[0].text;
+  const invoiceAddress = [
+    value('rechnungsstrasse'),
+    [value('rechnungsplz'), value('rechnungsort')].filter(Boolean).join(' '),
+  ].filter(Boolean);
   const lines = [
     'Liebe Daniela,', '',
     'Ich interessiere mich für: ' + service,
@@ -371,6 +375,7 @@ bookingForm.addEventListener('submit', event => {
     'Name: ' + value('vorname') + ' ' + value('nachname'),
     'E-Mail: ' + value('email'),
     ...(value('telefon') ? ['Telefon: ' + value('telefon')] : []),
+    ...(invoiceAddress.length ? ['', 'Rechnungsanschrift:', ...invoiceAddress] : []),
     ...(value('nachricht') ? ['', value('nachricht')] : []),
   ];
   preparedText = lines.join('\n');
