@@ -47,14 +47,16 @@ if ($fields['firstName'] === '' || $fields['lastName'] === '' || $fields['servic
     respond(422, false);
 }
 
-// Keep short-lived counters and fingerprints only, never the message or address.
-$statePath = sys_get_temp_dir() . '/shiatsu-anfragen-' . hash('sha256', __FILE__);
+// Like the existing visitor counter, keep temporary state outside public access.
+$guard = "<?php http_response_code(404); exit; ?>\n";
+$statePath = __DIR__ . '/statistik/privat/anfrage-pruefung.php';
 umask(0077);
 $state = @fopen($statePath, 'c+');
 if ($state === false || !flock($state, LOCK_EX)) {
-    respond(503, false);
+    respond(507, false);
 }
-$entries = json_decode((string) stream_get_contents($state), true);
+$contents = (string) stream_get_contents($state);
+$entries = json_decode(substr($contents, strlen($guard)), true);
 $now = time();
 $entries = array_filter(is_array($entries) ? $entries : [], static function ($time) use ($now) {
     return is_int($time) && $time > $now - 900;
@@ -83,7 +85,10 @@ $body = implode("\n", [
     'Telefon: ' . ($fields['phone'] ?: 'Nicht angegeben'), '',
     $fields['message'],
 ]);
-$accepted = function_exists('mail') && @mail(
+if (!function_exists('mail')) {
+    respond(501, false);
+}
+$accepted = @mail(
     'daniela@shiatsu-kellner.at',
     'Terminanfrage ueber deine Website',
     wordwrap(base64_encode($body), 76, "\r\n", true),
@@ -93,14 +98,15 @@ $accepted = function_exists('mail') && @mail(
         'MIME-Version: 1.0',
         'Content-Type: text/plain; charset=UTF-8',
         'Content-Transfer-Encoding: base64',
-    ])
+    ]),
+    '-fdaniela@shiatsu-kellner.at'
 );
 if ($accepted) {
     $entries[$fingerprint] = $now;
 }
 rewind($state);
 ftruncate($state, 0);
-fwrite($state, json_encode($entries));
+fwrite($state, $guard . json_encode($entries));
 fflush($state);
 fclose($state);
 respond($accepted ? 200 : 503, $accepted);
