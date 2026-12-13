@@ -25,18 +25,18 @@ function createHeroCarousel(frame, video, toggle, soundToggle, audio, reducedMot
     toggle.setAttribute('title', label);
   }
 
-  function hold() {
+  function hold(immediate = true) {
     clearTimeout(timer);
     wantedVideo = false;
     revision++;
     soundOn = false;
-    music.stop(true);
+    music.stop(immediate);
     video.pause();
     updateSoundControl();
   }
 
-  function showPhoto() {
-    hold();
+  function showPhoto(immediate = true) {
+    hold(immediate);
     mode = 'photo';
     updateSoundControl();
     frame.classList.remove('is-video');
@@ -78,9 +78,9 @@ function createHeroCarousel(frame, video, toggle, soundToggle, audio, reducedMot
     soundOn = !soundOn;
     updateSoundControl();
     if (soundOn) void music.start(1, video.currentTime);
-    else music.stop(true);
+    else music.stop();
   });
-  video.addEventListener('ended', showPhoto);
+  video.addEventListener('ended', () => showPhoto(false));
   video.addEventListener('error', () => {
     paused = true;
     showPhoto();
