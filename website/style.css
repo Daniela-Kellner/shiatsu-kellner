@@ -370,11 +370,8 @@ strong{font-weight:500}
 .breath-ring{position:absolute;inset:0;border:1px solid #b6c2a6;border-radius:50%}
 .ring-two{inset:24px;border-color:#c8d1bb}
 .breathing-button:hover .breath-core{transform:scale(1.03)}
-.breathing-button.breathing .breath-core{animation:breathe 10s ease-in-out 3}
-.breathing-button.breathing .breath-ring{animation:breathe-ring 10s ease-in-out 3}
-.breathing-button.breathing .ring-two{animation-delay:.1s}
-@keyframes breathe{0%,100%{transform:scale(.88)}40%{transform:scale(1.16)}}
-@keyframes breathe-ring{0%,100%{transform:scale(.94);opacity:.55}40%{transform:scale(1.1);opacity:1}}
+.breathing-button.breathing .breath-core{transform:scale(calc(.88 + .28 * var(--breath-progress,0)));transition:none}
+.breathing-button.breathing .breath-ring{transform:scale(calc(.94 + .16 * var(--breath-progress,0)));opacity:calc(.55 + .45 * var(--breath-progress,0))}
 .breath-sound-toggle{display:inline-flex;align-items:center;gap:9px;padding:9px 18px;border:1px solid #b6c2a6;border-radius:99px;background:#fbf8f299;color:var(--sage-dark);font-size:13.5px;line-height:1.5;transition:background .2s,border-color .2s}
 .breath-sound-toggle:hover{background:#fbf8f2;border-color:var(--sage)}
 .breath-sound-toggle[aria-pressed="false"]{color:var(--muted);background:transparent}
@@ -791,6 +788,7 @@ dialog::backdrop{background:#1d2a2266;backdrop-filter:blur(8px);-webkit-backdrop
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js-ready .reveal{opacity:1;transform:none}
+  .breathing-button.breathing :is(.breath-core,.breath-ring){transform:none}
   .breathing-button.breathing .breath-core{background:var(--sage-hover)}
 }
 @media print{

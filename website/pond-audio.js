@@ -36,7 +36,7 @@ function createPondAmbience(audio, onUnavailable = () => {}) {
     }
   }
 
-  async function start() {
+  async function start(level = 0.55, offset = 0) {
     wanted = true;
     const attempt = ++revision;
     clearTimeout(pauseTimer);
@@ -49,9 +49,10 @@ function createPondAmbience(audio, onUnavailable = () => {}) {
           gain.gain.setValueAtTime(0, context.currentTime);
           context.createMediaElementSource(audio).connect(gain);
           gain.connect(context.destination);
-        } else audio.volume = 0.55;
+        }
       }
-      if (audio.paused) audio.currentTime = 0;
+      if (!gain) audio.volume = level;
+      if (audio.paused || Math.abs(audio.currentTime - offset) > 0.5) audio.currentTime = offset;
       // Both calls stay inside the click gesture, before awaiting either one.
       const resumed = context?.state === 'suspended' ? context.resume() : Promise.resolve();
       const played = audio.play();
@@ -60,7 +61,8 @@ function createPondAmbience(audio, onUnavailable = () => {}) {
         if (!wanted) reset();
         return false;
       }
-      if (gain) ramp(0.55, 2.5);
+      if (gain) ramp(level, 0.8);
+      else audio.volume = level;
       return true;
     } catch {
       if (attempt === revision) {

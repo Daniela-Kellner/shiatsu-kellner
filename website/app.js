@@ -401,61 +401,115 @@ qs('#copy-request').addEventListener('click', async () => {
 
 
 const breathButton = qs('#breathing-button');
+const breathState = qs('#breath-state');
+const breathInstruction = qs('#breath-instruction');
+const breathLive = qs('#breath-live');
+const guidance = qs('#breath-guidance');
 const soundToggle = qs('#breath-sound-toggle');
-let breathTimers = [];
-let breathing = false;
+const soundNote = qs('#breath-sound-note');
+// Three seconds to settle in, 19 seconds of guidance, then a two-second pause.
+const introduction = 24;
+const inhaleSeconds = 4;
+const cycleSeconds = 10;
+const exerciseSeconds = 3 * cycleSeconds;
+let breathSession;
+const waterLevel = 0.46;
 let soundEnabled = true;
 const pondSound = createPondAmbience(qs('#pond-audio'), () => {
   soundEnabled = false;
   updateSoundControl();
-  qs('#breath-sound-note').textContent = 'Die Naturklänge sind gerade nicht verfügbar. Atme gerne in Stille weiter.';
+  soundNote.textContent = 'Das Wasserplätschern ist gerade nicht verfügbar.';
 });
+
 function updateSoundControl() {
   soundToggle.setAttribute('aria-pressed', String(soundEnabled));
-  qs('#breath-sound-state').textContent = soundEnabled ? 'Naturklänge an' : 'Naturklänge aus';
-  qs('#breath-sound-note').textContent = soundEnabled ? 'Leises Wasserplätschern begleitet deine Atempause.' : 'Deine Atempause bleibt ganz still.';
+  qs('#breath-sound-state').textContent = soundEnabled ? 'Wasserplätschern an' : 'Wasserplätschern aus';
+  soundNote.textContent = soundEnabled
+    ? 'Leises Wasserplätschern begleitet deine Atempause.'
+    : 'Du kannst das Wasserplätschern jederzeit zuschalten.';
 }
+
 soundToggle.addEventListener('click', () => {
   soundEnabled = !soundEnabled;
   updateSoundControl();
-  if (soundEnabled && breathing) void pondSound.start();
-  else if (!soundEnabled) pondSound.stop();
+  if (!soundEnabled) pondSound.stop();
+  else if (breathSession) void pondSound.start(waterLevel, guidance.currentTime);
 });
-function stopBreathing(done = false, immediate = false) {
-  pondSound.stop(immediate);
-  breathTimers.forEach(clearTimeout);
-  breathTimers = [];
-  breathing = false;
+
+function stopBreathing(done = false) {
+  if (!breathSession) return;
+  cancelAnimationFrame(breathSession.frame);
+  breathSession = null;
+  guidance.pause();
+  guidance.currentTime = 0;
+  pondSound.stop(true);
   breathButton.classList.remove('breathing');
-  qs('#breath-state').textContent = done ? 'Wieder bei dir.' : 'Einfach atmen';
-  qs('#breath-instruction').textContent = done ? 'NOCH EIN MOMENT? ↗' : '30 SEKUNDEN FÜR DICH ↗';
-  breathButton.setAttribute('aria-label', 'Eine kurze Atempause starten');
-  qs('#breath-live').textContent = done ? 'Deine kleine Atempause ist zu Ende.' : 'Atempause beendet.';
+  breathButton.style.removeProperty('--breath-progress');
+  breathButton.setAttribute('aria-label', 'Mit Daniela atmen');
+  breathState.textContent = done ? 'Wieder bei dir.' : 'Mit mir atmen';
+  breathInstruction.textContent = done ? 'NOCH EIN MOMENT? ↗' : 'KNAPP EINE MINUTE FÜR DICH ↗';
+  breathLive.textContent = done ? 'Deine kleine Atempause ist zu Ende.' : 'Atempause beendet.';
 }
-breathButton.addEventListener('click', () => {
-  if (breathing) {stopBreathing(); return;}
-  breathing = true;
-  if (soundEnabled) void pondSound.start();
-  breathButton.classList.add('breathing');
-  breathButton.setAttribute('aria-label', 'Atempause beenden');
-  const phase = inhale => {
-    qs('#breath-state').textContent = inhale ? 'Einatmen.' : 'Ausatmen.';
-    qs('#breath-instruction').textContent = 'SANFT. IN DEINEM TEMPO.';
-    qs('#breath-live').textContent = inhale ? 'Sanft einatmen, in deinem eigenen Tempo.' : 'Sanft ausatmen, in deinem eigenen Tempo.';
-  };
-  phase(true);
-  for(let cycle=0;cycle<3;cycle++) {
-    if (cycle) breathTimers.push(setTimeout(()=>phase(true),cycle*10000));
-    breathTimers.push(setTimeout(()=>phase(false),cycle*10000+4000));
+
+function showBreathPhase(session, phase, label, instruction) {
+  if (session.phase === phase) return;
+  session.phase = phase;
+  breathState.textContent = label;
+  breathInstruction.textContent = instruction;
+  breathLive.textContent = label;
+}
+
+function updateBreathing(session) {
+  const offset = session.silentStart === undefined
+    ? guidance.currentTime - introduction
+    : (performance.now() - session.silentStart) / 1000;
+  if (offset >= exerciseSeconds) {
+    stopBreathing(true);
+    return;
   }
-  breathTimers.push(setTimeout(()=>stopBreathing(true),30000));
+  if (offset < 0) {
+    showBreathPhase(session, 'intro', 'Ankommen.', 'DANIELA BEGLEITET DICH');
+  } else {
+    breathButton.classList.add('breathing');
+    const cycleOffset = offset % cycleSeconds;
+    const inhale = cycleOffset < inhaleSeconds;
+    const progress = inhale ? cycleOffset / inhaleSeconds : (cycleSeconds - cycleOffset) / (cycleSeconds - inhaleSeconds);
+    const eased = (1 - Math.cos(Math.PI * progress)) / 2;
+    breathButton.style.setProperty('--breath-progress', eased.toFixed(3));
+    showBreathPhase(session, inhale ? 'in' : 'out', inhale ? 'Einatmen.' : 'Ausatmen.',
+      session.silentStart === undefined ? 'SANFT MITATMEN' : 'TON GERADE NICHT VERFÜGBAR');
+  }
+  session.frame = requestAnimationFrame(() => updateBreathing(session));
+}
+
+function continueBreathingSilently(session) {
+  if (breathSession !== session || session.silentStart !== undefined) return;
+  const elapsed = Math.max(0, guidance.currentTime - introduction);
+  guidance.pause();
+  session.silentStart = performance.now() - elapsed * 1000;
+  breathLive.textContent = 'Die Aufnahme ist gerade nicht verfügbar. Der Kreis zeigt dir den Atemrhythmus.';
+}
+
+breathButton.addEventListener('click', () => {
+  if (breathSession) {
+    stopBreathing();
+    return;
+  }
+  const session = {};
+  breathSession = session;
+  breathButton.setAttribute('aria-label', 'Atempause beenden');
+  guidance.play().catch(() => continueBreathingSilently(session));
+  if (soundEnabled) void pondSound.start(waterLevel);
+  updateBreathing(session);
 });
+guidance.addEventListener('error', () => {
+  if (breathSession) continueBreathingSilently(breathSession);
+});
+guidance.addEventListener('ended', () => stopBreathing(true));
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) return;
-  if (breathing) stopBreathing(false, true);
-  else pondSound.stop(true);
+  if (document.hidden) stopBreathing();
 });
-window.addEventListener('pagehide', () => stopBreathing(false, true));
+window.addEventListener('pagehide', () => stopBreathing());
 
 if ('IntersectionObserver' in window && window.matchMedia('(min-width: 1001px) and (hover: hover) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.documentElement.classList.add('js-ready');
