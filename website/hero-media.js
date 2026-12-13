@@ -1,10 +1,21 @@
-function createHeroCarousel(frame, video, toggle, reducedMotion = false) {
+function createHeroCarousel(frame, video, toggle, soundToggle, audio, reducedMotion = false) {
   let mode = 'photo';
   let paused = reducedMotion;
   let active = true;
   let wantedVideo = false;
   let revision = 0;
   let timer;
+  let soundOn = false;
+  const music = createPondAmbience(audio, () => {
+    soundOn = false;
+    updateSoundControl();
+  }, 1.5);
+
+  function updateSoundControl() {
+    soundToggle.hidden = mode !== 'video' || !active || paused;
+    soundToggle.setAttribute('aria-pressed', String(soundOn));
+    soundToggle.setAttribute('title', soundOn ? 'Ton ausschalten' : 'Ton einschalten');
+  }
 
   function updateControl() {
     toggle.hidden = false;
@@ -18,12 +29,16 @@ function createHeroCarousel(frame, video, toggle, reducedMotion = false) {
     clearTimeout(timer);
     wantedVideo = false;
     revision++;
+    soundOn = false;
+    music.stop(true);
     video.pause();
+    updateSoundControl();
   }
 
   function showPhoto() {
     hold();
     mode = 'photo';
+    updateSoundControl();
     frame.classList.remove('is-video');
     if (active && !paused) timer = setTimeout(() => void playVideo(true), 7000);
   }
@@ -43,6 +58,7 @@ function createHeroCarousel(frame, video, toggle, reducedMotion = false) {
       }
       mode = 'video';
       frame.classList.add('is-video');
+      updateSoundControl();
     } catch {
       if (attempt !== revision) return;
       paused = true;
@@ -56,6 +72,13 @@ function createHeroCarousel(frame, video, toggle, reducedMotion = false) {
     updateControl();
     if (paused) hold();
     else if (active) void playVideo(mode === 'photo');
+  });
+  soundToggle.addEventListener('click', () => {
+    if (soundToggle.hidden || video.paused) return;
+    soundOn = !soundOn;
+    updateSoundControl();
+    if (soundOn) void music.start(1, video.currentTime);
+    else music.stop(true);
   });
   video.addEventListener('ended', showPhoto);
   video.addEventListener('error', () => {

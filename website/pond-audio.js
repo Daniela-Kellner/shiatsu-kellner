@@ -1,5 +1,5 @@
-// Playback starts only from the visitor's breathing or sound button click.
-function createPondAmbience(audio, onUnavailable = () => {}) {
+// Playback starts only from a visitor's click.
+function createPondAmbience(audio, onUnavailable = () => {}, fadeInSeconds = 0.8) {
   let context;
   let gain;
   let pauseTimer;
@@ -61,7 +61,7 @@ function createPondAmbience(audio, onUnavailable = () => {}) {
         if (!wanted) reset();
         return false;
       }
-      if (gain) ramp(level, 0.8);
+      if (gain) ramp(level, fadeInSeconds);
       else audio.volume = level;
       return true;
     } catch {

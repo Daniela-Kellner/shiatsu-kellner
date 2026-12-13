@@ -532,7 +532,11 @@ if ('IntersectionObserver' in window && window.matchMedia('(min-width: 1001px) a
 }
 
 const heroFrame = qs('#hero-media');
-const heroCarousel = createHeroCarousel(heroFrame, qs('#hero-video'), qs('#hero-media-toggle'), window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const heroCarousel = createHeroCarousel(
+  heroFrame, qs('#hero-video'), qs('#hero-media-toggle'),
+  qs('#hero-sound-toggle'), qs('#hero-audio'),
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches
+);
 let heroInView = true;
 if ('IntersectionObserver' in window) {
   const heroObserver = new IntersectionObserver(entries => {
