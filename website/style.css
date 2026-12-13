@@ -373,6 +373,7 @@ strong{font-weight:500}
 .breathing-button.breathing .breath-core{transform:scale(calc(.88 + .28 * var(--breath-progress,0)));transition:none}
 .breathing-button.breathing .breath-ring{transform:scale(calc(.94 + .16 * var(--breath-progress,0)));opacity:calc(.55 + .45 * var(--breath-progress,0))}
 .breath-sound-toggle{display:inline-flex;align-items:center;gap:9px;padding:9px 18px;border:1px solid #b6c2a6;border-radius:99px;background:#fbf8f299;color:var(--sage-dark);font-size:13.5px;line-height:1.5;transition:background .2s,border-color .2s}
+.breath-continue[hidden]{display:none}
 .breath-sound-toggle:hover{background:#fbf8f2;border-color:var(--sage)}
 .breath-sound-toggle[aria-pressed="false"]{color:var(--muted);background:transparent}
 .breath-sound-toggle .sound-off-line,.breath-sound-toggle[aria-pressed="false"] .sound-waves{display:none}
