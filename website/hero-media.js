@@ -12,7 +12,7 @@ function createHeroCarousel(frame, video, toggle, soundToggle, audio, reducedMot
   }, 1.5);
 
   function updateSoundControl() {
-    soundToggle.hidden = mode !== 'video' || !active || paused;
+    soundToggle.hidden = (mode !== 'video' && !soundOn) || !active || paused;
     soundToggle.setAttribute('aria-pressed', String(soundOn));
     soundToggle.setAttribute('title', soundOn ? 'Ton ausschalten' : 'Ton einschalten');
   }
@@ -25,18 +25,20 @@ function createHeroCarousel(frame, video, toggle, soundToggle, audio, reducedMot
     toggle.setAttribute('title', label);
   }
 
-  function hold(immediate = true) {
+  function hold(keepSound = false) {
     clearTimeout(timer);
     wantedVideo = false;
     revision++;
-    soundOn = false;
-    music.stop(immediate);
+    if (!keepSound) {
+      soundOn = false;
+      music.stop(true);
+    }
     video.pause();
     updateSoundControl();
   }
 
-  function showPhoto(immediate = true) {
-    hold(immediate);
+  function showPhoto(keepSound = false) {
+    hold(keepSound);
     mode = 'photo';
     updateSoundControl();
     frame.classList.remove('is-video');
@@ -74,13 +76,18 @@ function createHeroCarousel(frame, video, toggle, soundToggle, audio, reducedMot
     else if (active) void playVideo(mode === 'photo');
   });
   soundToggle.addEventListener('click', () => {
-    if (soundToggle.hidden || video.paused) return;
+    if (soundToggle.hidden) return;
     soundOn = !soundOn;
     updateSoundControl();
     if (soundOn) void music.start(1, video.currentTime);
     else music.stop();
   });
-  video.addEventListener('ended', () => showPhoto(false));
+  audio.addEventListener('ended', () => {
+    soundOn = false;
+    music.stop(true);
+    updateSoundControl();
+  });
+  video.addEventListener('ended', () => showPhoto(true));
   video.addEventListener('error', () => {
     paused = true;
     showPhoto();

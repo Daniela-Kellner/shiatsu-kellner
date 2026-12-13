@@ -159,7 +159,7 @@ strong{font-weight:500}
 .hero-media-toggle:focus-visible{outline-color:#fffaf0}
 .hero-media-toggle .media-play,.hero-media-toggle[data-paused="true"] .media-pause{display:none}
 .hero-media-toggle[data-paused="true"] .media-play{display:block}
-.hero-photo.is-video .photo-label{max-width:calc(100% - 155px)}
+.hero-photo:has(.hero-sound-toggle:not([hidden])) .photo-label{max-width:calc(100% - 155px)}
 .hero-media-toggle.hero-sound-toggle{right:72px;display:flex;gap:6px;align-items:center;width:auto;padding-inline:10px;font-size:12px}
 .hero-media-toggle.hero-sound-toggle[hidden],.hero-sound-toggle[aria-pressed="true"] .media-sound-off,.hero-sound-toggle[aria-pressed="false"] .media-sound-on{display:none}
 /* Zarter, mittiger Hinweis wie in der früheren Gestaltung. */
