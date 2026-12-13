@@ -8,6 +8,16 @@ const serviceSelect = qs('#booking-service');
 const durationSelect = qs('#booking-duration');
 const dateInput = qs('#booking-date');
 const now = new Date();
+const voucherOffer = qs('#weihnachtsgutschein');
+const voucherAnnouncement = qs('.announcement-voucher');
+function hideExpiredVoucherOffer() {
+  if (voucherOffer && Date.now() >= Date.parse(voucherOffer.dataset.endsAt)) {
+    voucherOffer.hidden = true;
+    voucherAnnouncement.hidden = true;
+  }
+}
+hideExpiredVoucherOffer();
+window.addEventListener('pageshow', hideExpiredVoucherOffer);
 const localToday = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 dateInput.min = localToday;
 let lastOpener = null;
