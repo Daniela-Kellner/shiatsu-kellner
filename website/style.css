@@ -526,6 +526,10 @@ dialog::backdrop{background:#1d2a2266;backdrop-filter:blur(8px);-webkit-backdrop
 .consent{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.7}
 .consent input{flex-shrink:0;width:16px;height:16px;margin:4px 0 0;accent-color:var(--sage)}
 .consent button{padding:0;border:0;border-bottom:1px solid #a5af9a;background:none;font-size:13px}
+.booking-terms{margin-top:12px}
+.booking-terms[hidden]{display:none}
+.booking-terms a{text-decoration:underline;text-underline-offset:2px}
+.booking-terms small{display:block;color:var(--ink-soft);font-size:inherit}
 .privacy-inline{margin:0;padding:12px 0;font-size:13px;color:var(--muted)}
 .form-submit{width:100%;margin-top:22px}
 .mail-fallback{margin-top:22px;padding:18px;border-radius:16px;background:var(--cream);font-size:13.5px}

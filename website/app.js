@@ -7,6 +7,7 @@ const detailDialog = qs('#detail-dialog');
 const serviceSelect = qs('#booking-service');
 const durationSelect = qs('#booking-duration');
 const dateInput = qs('#booking-date');
+const bookingTerms = qs('#booking-terms');
 const now = new Date();
 const voucherOffer = qs('#weihnachtsgutschein');
 const voucherAnnouncement = qs('.announcement-voucher');
@@ -33,6 +34,10 @@ function showDialog(dialog, opener) {
 
 function syncService() {
   const service = serviceSelect.value;
+  const isWorkshopInquiry = service === 'workshop';
+  bookingTerms.disabled = isWorkshopInquiry;
+  bookingTerms.closest('label').hidden = isWorkshopInquiry;
+  bookingTerms.checked = false;
   const fixedDurations = {'shiatsu-erst':'90', moxa:'90', kinder:'40', paar:'120', kennenlernen:'90'};
   const fixed = fixedDurations[service];
   const allowed = fixed ? [fixed] : service === 'workshop' ? [''] : ['60', '90'];
@@ -382,6 +387,10 @@ bookingForm.addEventListener('submit', event => {
     'Wunschort: ' + qs('#booking-location').selectedOptions[0].text,
     'Wunschdatum: ' + (date || 'Nach Vereinbarung'),
     'Wunschzeit: ' + (value('zeit') || 'Nach Vereinbarung'), '',
+    ...(value('agb') ? [
+      'Für den persönlich vereinbarten und bestätigten Termin akzeptiere ich die AGB einschließlich der 24-Stunden-Absageregelung für Einzeltermine: https://shiatsu-kellner.at/agb/',
+      '',
+    ] : []),
     'Name: ' + value('vorname') + ' ' + value('nachname'),
     'E-Mail: ' + value('email'),
     ...(value('telefon') ? ['Telefon: ' + value('telefon')] : []),
