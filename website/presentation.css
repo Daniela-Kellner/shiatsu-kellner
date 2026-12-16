@@ -149,6 +149,8 @@ html{scroll-behavior:auto}
 .cacao-partner p{font-size:16px;line-height:1.8;color:#394638;margin-bottom:14px}
 .cacao-partner .cacao-partner-label,.cacao-partner .cacao-partner-disclosure{font-size:14px;line-height:1.65}
 .cacao-partner strong{color:var(--ink);white-space:nowrap}
+.cacao-partner .cacao-partner-code{margin:18px 0 8px}
+.cacao-partner-code strong{display:inline-block;padding:6px 12px;border:1px solid #c8b38f;border-radius:8px;background:#fff9ed;font-size:1.125rem;font-weight:700}
 .cacao-partner-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin:18px 0}
 .cacao-partner-links .text-link{font-size:15px}
 .cacao-partner-links .cacao-partner-contact{padding:8px 15px;border-radius:20px}
