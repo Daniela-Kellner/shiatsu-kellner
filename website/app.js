@@ -102,6 +102,9 @@ for (const dialog of [bookingDialog, detailDialog]) {
 serviceSelect.addEventListener('change', syncService);
 durationSelect.addEventListener('change', updateBookingPrice);
 syncService();
+if (new URLSearchParams(location.search).get('termin') === 'shiatsu-erst') {
+  openBooking('shiatsu-erst', qs('#kontakt [data-book]'));
+}
 
 const menuToggle = qs('.menu-toggle');
 const mobileNav = qs('#mobile-nav');

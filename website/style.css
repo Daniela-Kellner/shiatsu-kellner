@@ -605,6 +605,11 @@ dialog::backdrop{background:#1d2a2266;backdrop-filter:blur(8px);-webkit-backdrop
 .service-page h1{margin:0 0 24px;font-size:clamp(44px,6.5vw,72px);line-height:1.02;letter-spacing:-.025em;overflow-wrap:break-word}
 .service-page .detail-body>p:not(.eyebrow):not(.detail-subtitle):not(.price-note):not(.medical-note):not(.service-page-location){font-size:16.5px;line-height:1.9;color:var(--ink-soft)}
 .service-page .detail-body .detail-subtitle{font-size:clamp(24px,2.6vw,30px)}
+.first-visit{margin:0 0 34px;padding:clamp(22px,4vw,36px);border:1px solid var(--line-soft);border-radius:24px;background:var(--cream);scroll-margin-top:calc(var(--header-h) + 32px)}
+.first-visit h2{margin-bottom:14px;font-size:clamp(32px,4vw,44px)}
+.first-visit p{margin-bottom:12px}
+.first-visit .first-visit-price{margin:18px 0;color:var(--gold-deep)}
+.contact-location-note{margin-top:16px}
 .service-page .detail-section{margin-top:48px;padding-top:40px;border-top:1px solid var(--line)}
 .service-page .detail-section h2{margin-bottom:16px;font-size:clamp(30px,3.4vw,38px);line-height:1.2;letter-spacing:-.01em}
 .service-page .detail-section p,.service-page .detail-body li{font-size:16px}
