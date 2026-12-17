@@ -190,8 +190,8 @@ strong{font-weight:500}
 .workshop-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
 .workshop-price{margin:22px 0 0;font-size:13.5px;color:var(--gold-deep)}
 .christmas-voucher[hidden]{display:none}
-.christmas-voucher .current-workshop-photo{transform:none}
-.christmas-voucher .current-workshop-photo img{aspect-ratio:3/4;object-fit:cover}
+.christmas-voucher .current-workshop-photo{max-width:380px;transform:none}
+.christmas-voucher .current-workshop-photo img{height:auto;border:0;border-radius:12px}
 .christmas-voucher .workshop-summary{margin-bottom:20px}
 .voucher-prices{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 20px}
 .voucher-prices>div{flex:1 1 135px;max-width:205px;padding:12px 16px;border:1px solid #e8ddc9;border-radius:12px;background:#fffdf8b3}
@@ -199,6 +199,9 @@ strong{font-weight:500}
 .voucher-prices dd{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin:0}
 .voucher-prices dd strong{font:600 35px/1.1 var(--serif);color:var(--gold-deep)}
 .voucher-prices dd span{font-size:12px;color:var(--ink-soft)}
+.voucher-prices>div+div{background:#721b29;border-color:#721b29}
+.voucher-prices>div+div dt{color:#fff4e4}
+.voucher-prices>div+div strong{color:#f3cd83}
 .voucher-contact{display:block;width:fit-content;margin-top:12px;font-size:13px;text-decoration:underline;text-underline-offset:3px;color:var(--ink-soft)}
 
 /* ---------- Einleitung & Abschnittstitel ---------- */
