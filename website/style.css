@@ -427,6 +427,9 @@ strong{font-weight:500}
 .upcoming-workshop .eyebrow{color:var(--gold-deep);margin-bottom:10px}
 .upcoming-workshop h3{margin:0 0 10px;font-size:34px;line-height:1.15}
 .upcoming-workshop p:not(.eyebrow){margin-bottom:16px;font-size:15px;line-height:1.8;color:var(--ink-soft)}
+.upcoming-workshop.kakao-recap{grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);align-items:start}
+.upcoming-workshop.kakao-recap>.kakao-recap-group{grid-column:1/-1;justify-self:center;width:min(100%,440px)}
+@media(max-width:700px){.upcoming-workshop.kakao-recap{grid-template-columns:1fr}.upcoming-workshop.kakao-recap>.kakao-recap-portrait{width:min(100%,300px)}}
 .events-archive-title{margin-bottom:20px;font-size:32px;font-weight:400}
 .event-controls{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:28px}
 .event-tabs{display:inline-flex;gap:4px;padding:5px;border-radius:99px;background:var(--cream);box-shadow:inset 0 0 0 1px var(--line-soft)}
