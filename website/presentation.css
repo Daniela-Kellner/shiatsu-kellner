@@ -234,7 +234,7 @@ body.home-page {
   color: var(--ink);
 }
 .home-page .hero h1 em {
-  color: #804c39;
+  color: var(--gold-deep);
 }
 @media (max-width: 700px) {
   .home-page .hero::before {
