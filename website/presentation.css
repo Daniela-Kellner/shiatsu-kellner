@@ -216,34 +216,31 @@ body.home-page {
   isolation: isolate;
   overflow: visible;
 }
-.home-page .hero::before,
-.home-page .hero::after {
+.home-page .hero::before {
   display: block;
   inset: 0 calc((100% - 100vw) / 2);
   width: auto;
   height: auto;
   border-radius: 0;
   filter: none;
-}
-.home-page .hero::before {
   background:
-    linear-gradient(0deg, var(--paper), transparent 17%),
-    radial-gradient(ellipse at 82% 15%, #f2dfd8bb, transparent 61%),
-    radial-gradient(ellipse at 93% 68%, #dfe5d4dd, transparent 49%),
-    radial-gradient(ellipse at 7% 22%, #edc9c4, #f2d9d4db 29%, transparent 71%),
-    linear-gradient(108deg, #f3e7df, #faf7f1 62%, #f1e7dd);
+    linear-gradient(0deg, var(--paper), transparent 15%),
+    linear-gradient(112deg, #f8eddb 0%, #ead1b5 76%, #dbb997 100%);
 }
-.home-page .hero::after {
-  background: var(--grain) repeat;
-  mask-image: linear-gradient(#000 77%, transparent 99%);
+.home-page .hero-copy {
+  --ink: #3b2923;
+  --ink-soft: #49342b;
+  --muted: #61483b;
+  color: var(--ink);
+}
+.home-page .hero h1 em {
+  color: #804c39;
 }
 @media (max-width: 700px) {
   .home-page .hero::before {
     background:
-      linear-gradient(0deg, var(--paper), transparent 15%),
-      radial-gradient(ellipse at 5% 8%, #edc9c4, #f3ded6aa 29%, transparent 60%),
-      radial-gradient(ellipse at 100% 69%, #dce4d2, transparent 58%),
-      #faf6ee;
+      linear-gradient(0deg, var(--paper), transparent 12%),
+      linear-gradient(155deg, #f8eddb 12%, #ead1b5 70%, #dbb997 100%);
   }
 }
 .home-page .hero-visual {
@@ -254,7 +251,7 @@ body.home-page {
   position: absolute;
   z-index: -1;
   inset: 12px -13px 28px -12px;
-  border: 1px solid #9b6b66ad;
+  border: 1px solid #93684da6;
   border-radius: 36% 65% 25% 35% / 24% 26% 32% 28%;
   transform: rotate(3deg);
   pointer-events: none;
@@ -281,13 +278,13 @@ body.home-page {
   pointer-events: none;
 }
 .home-page .hero .button.button-rose {
-  background: #ca999e;
-  border-color: #a8737a;
-  color: #38262d;
+  background: #684536;
+  border-color: #684536;
+  color: #fff5e7;
 }
 .home-page .hero .button.button-rose:hover {
-  background: #bd888f;
-  border-color: #995f68;
+  background: #563b31;
+  border-color: #563b31;
 }
 
 /* Farbflächen für die Angebote auf der Startseite */
