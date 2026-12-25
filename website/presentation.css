@@ -500,3 +500,36 @@ body.home-page {
   .home-page .pause-intro .eyebrow { justify-content: center; }
   .pause-photo { width: min(100%, 340px); }
 }
+
+@media (max-width: 700px) {
+  .home-page .welcome:has(+ .pause-section) {
+    padding-bottom: 30px;
+  }
+  .home-page .welcome:has(+ .pause-section)::before {
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 88px), transparent);
+    mask-image: linear-gradient(#000 calc(100% - 88px), transparent);
+  }
+  .home-page .welcome + .pause-section {
+    margin-top: 8px;
+    padding-top: 25px;
+    border-radius: 20px;
+    background:
+      radial-gradient(ellipse at 92% 78%, #b7ae8380, transparent 70%),
+      linear-gradient(170deg, #f8f2e7 4%, #eee4cc 68%, #e1d5b2);
+  }
+  .home-page .welcome + .pause-section .pause-intro {
+    width: 100%;
+    text-align: left;
+  }
+  .home-page .welcome + .pause-section .pause-intro .eyebrow {
+    justify-content: flex-start;
+  }
+  .home-page .welcome + .pause-section .breath-experience {
+    width: min(100%, 300px);
+  }
+  .home-page .welcome + .pause-section .breathing-button {
+    width: min(100%, 250px);
+    height: auto;
+    aspect-ratio: 1;
+  }
+}
