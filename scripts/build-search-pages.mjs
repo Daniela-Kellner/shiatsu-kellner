@@ -25,7 +25,7 @@ const provider = {
   '@type': 'LocalBusiness', '@id': base + '#praxis', name: 'Daniela Kellner · Shiatsu & Bewusstsein',
   url: base, telephone: '+436641034409', email: 'daniela@shiatsu-kellner.at',
   logo: base + 'assets/daniela-logo.webp', image: base + 'assets/daniela-portraet-2026.webp',
-  address: { '@type': 'PostalAddress', streetAddress: 'Murbergstraße 155', postalCode: '8072', addressLocality: 'Fernitz-Mellach', addressRegion: 'Steiermark', addressCountry: 'AT' },
+  address: { '@type': 'PostalAddress', streetAddress: 'Buchkogelstraße 46/2', postalCode: '8072', addressLocality: 'Fernitz-Mellach', addressRegion: 'Steiermark', addressCountry: 'AT' },
   areaServed: ['Enzelsdorf', 'Graz', 'Graz-Umgebung Süd'],
   sameAs: ['https://www.instagram.com/soul_life_power/'],
   hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Shiatsu und persönliche Begleitung', itemListElement: [] }
@@ -60,7 +60,7 @@ for (const [key, offer] of Object.entries(offers)) {
 <main id="inhalt" class="service-page"><nav class="service-page-breadcrumb" aria-label="Brotkrumennavigation"><a href="../../">Startseite</a> / <a href="../../#angebot">Angebote</a> / ${escape(offer.title)}</nav>
 ${media}${offer.imageCredit || ''}<article class="detail-body"><p class="eyebrow">${escape(offer.eyebrow)}</p><h1>${escape(offer.title)}</h1>${offer.subtitle ? `<p class="detail-subtitle"><em>${escape(offer.subtitle)}</em></p>` : ''}${firstVisitCard}${paragraphs(offer.paragraphs)}${sections}
 ${offer.list.length ? `<ul>${offer.list.map(item => `<li>${escape(item)}</li>`).join('')}</ul>` : ''}${prices}
-<p class="service-page-location">Persönliche Begleitung im Seminarhaus am Eckhof, Murbergstraße 155, 8072 Fernitz-Mellach bei Graz. Termine nach Vereinbarung.</p>
+<p class="service-page-location">${key === 'kakao' ? 'Einzeltermine nach Vereinbarung in meiner Praxis in der Buchkogelstraße 46/2, 8072 Fernitz-Mellach. Den Ort eines Workshops findest du bei der jeweiligen Veranstaltung.' : 'Persönliche Begleitung in meiner Praxis in der Buchkogelstraße 46/2, 8072 Fernitz-Mellach. Termine nach Vereinbarung.'}</p>
 <a class="button${isPregnancy ? ' button-rose' : ''}" href="mailto:daniela@shiatsu-kellner.at?subject=${encodeURIComponent(offer.inquirySubject || 'Anfrage: ' + offer.title)}">${escape(offer.inquiryLabel || 'Persönlich anfragen')} ↗</a>
 <p class="medical-note">${escape(offer.medicalNote || 'Diese Angebote ersetzen keine ärztliche Diagnose, Psychotherapie oder medizinische Behandlung.')}</p><a class="text-link" href="../../#angebot">Zurück zur Angebotsübersicht</a></article></main>
 <footer class="service-page-footer"><span>Daniela Kellner · Shiatsu &amp; Bewusstsein</span><a href="../../#kontakt">Kontakt</a><a href="../../impressum/">Impressum</a><a href="../../agb/">AGB</a></footer></body></html>\n`;
@@ -72,10 +72,9 @@ ${offer.list.length ? `<ul>${offer.list.map(item => `<li>${escape(item)}</li>`).
 for (const [name, anchor] of [['Paar-Ritual', 'paarritual'], ['Kennenlernblock', 'kennenlernen'], ['Atem, Bewegung & Körperbewusstsein', 'atem-bewegung']]) {
   provider.hasOfferCatalog.itemListElement.push({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, url: base + '#' + anchor, provider: { '@id': provider['@id'] } } });
 }
-const branch = { '@type': 'LocalBusiness', '@id': base + '#eckhof', name: 'Daniela Kellner · Begleitung im Seminarhaus am Eckhof', parentOrganization: { '@id': provider['@id'] }, url: base + '#kontakt', telephone: provider.telephone, address: { '@type': 'PostalAddress', streetAddress: 'Murbergstraße 155', postalCode: '8072', addressLocality: 'Fernitz-Mellach', addressRegion: 'Steiermark', addressCountry: 'AT' } };
 let index = await readFile(path.join(root, 'index.html'), 'utf8');
 index = index.replace(/\s*<script id="practice-search-data" type="application\/ld\+json">[\s\S]*?<\/script>/, '');
-index = index.replace('</head>', `  <script id="practice-search-data" type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [provider, branch] })}</script>\n</head>`);
+index = index.replace('</head>', `  <script id="practice-search-data" type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [provider] })}</script>\n</head>`);
 index = index.replace(/<button\b([^>]*\bdata-offer="([^"]+)"[^>]*)>([\s\S]*?)<\/button>/g, (_, attributes, key, content) => {
   if (!pages[key]) throw new Error('Unknown offer link: ' + key);
   return `<a${attributes} href="angebote/${pages[key][0]}/">${content}</a>`;
