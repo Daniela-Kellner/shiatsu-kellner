@@ -19,6 +19,15 @@ function hideExpiredVoucherOffer() {
 }
 hideExpiredVoucherOffer();
 window.addEventListener('pageshow', hideExpiredVoucherOffer);
+const giveaway = qs('#neujahrsverlosung');
+function updateGiveawayStatus() {
+  if (!giveaway || Date.now() < Date.parse(giveaway.dataset.endsAt)) return;
+  qs('.announcement-giveaway').hidden = true;
+  qs('.giveaway-entry', giveaway).hidden = true;
+  qs('.giveaway-closed', giveaway).hidden = false;
+}
+updateGiveawayStatus();
+window.addEventListener('pageshow', updateGiveawayStatus);
 const localToday = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 dateInput.min = localToday;
 let lastOpener = null;

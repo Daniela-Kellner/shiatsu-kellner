@@ -533,3 +533,41 @@ body.home-page {
     aspect-ratio: 1;
   }
 }
+
+.home-page .announcement-giveaway {
+  color: #78454c;
+  font-weight: 700;
+}
+.home-page .new-year-giveaway {
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: clamp(24px, 5vw, 65px);
+  align-items: start;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 2% 14%, #e9c4c6 0%, transparent 58%),
+    radial-gradient(ellipse at 100% 97%, #d9dec1 0%, transparent 60%),
+    #f7ede1;
+  box-shadow: inset 0 0 0 1px #b58d6650;
+}
+.new-year-giveaway .current-workshop-photo {
+  width: 100%;
+  max-width: 430px;
+  margin-inline: auto;
+  align-self: center;
+}
+.new-year-giveaway .current-workshop-photo img {
+  border-radius: 12px;
+  box-shadow: 0 12px 30px #543b2b24;
+}
+.new-year-giveaway h2 em { color: #824e55; }
+.giveaway-question { font-size: 19px; color: #50362e; }
+.giveaway-entry .button { margin-top: 4px; }
+.giveaway-rules { margin-top: 20px; font-size: 14px; }
+.giveaway-rules summary { cursor: pointer; color: #513831; text-decoration: underline; text-underline-offset: 3px; }
+.giveaway-rules p { margin: 10px 0 0; }
+.giveaway-rules a { text-decoration: underline; }
+.announcement-giveaway[hidden], .giveaway-entry[hidden], .giveaway-closed[hidden] { display: none; }
+@media (max-width: 760px) {
+  .home-page .new-year-giveaway { grid-template-columns: minmax(0, 1fr); }
+  .new-year-giveaway .current-workshop-photo { max-width: 310px; }
+}
